@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 11 Biology — Interactive Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f1ea;
+  --card: #ffffff;
+  --text: #1a1a18;
+  --muted: #6b6b64;
+  --accent: #2d6a4f;
+  --accent2: #e76f51;
+  --accent3: #457b9d;
+  --border: #d8d4ca;
+  --highlight: #a8dadc;
+  --u2: #5a189a;
+  --u2light: #e9d8fd;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: #1a1a18;
+  display: flex; align-items: center; gap: 0;
+  overflow-x: auto; white-space: nowrap;
+  padding: 0 1rem;
+}
+nav a {
+  color: #aaa; text-decoration: none;
+  padding: 0.9rem 1rem; font-size: 0.78rem;
+  font-weight: 500; letter-spacing: 0.04em;
+  text-transform: uppercase; transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+  display: inline-block;
+}
+nav a:hover { color: #fff; }
+nav a.unit1 { border-bottom-color: var(--accent); color: #c8e6c9; }
+nav a.unit2 { border-bottom-color: var(--u2); color: #d8b4fe; }
+nav .logo { font-family: 'Instrument Serif', serif; color: #fff; font-size: 1rem; margin-right: 1.5rem; flex-shrink:0; }
+/* HERO */
+.hero {
+  background: #1a1a18;
+  color: #fff;
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+}
+.hero h1 { font-family: 'Instrument Serif', serif; font-size: 3.2rem; margin-bottom: 0.5rem; line-height: 1.1; }
+.hero p { color: #888; font-size: 1rem; }
+.unit-tabs { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+.unit-tab {
+  padding: 0.6rem 1.8rem; border-radius: 999px;
+  font-weight: 500; font-size: 0.85rem; cursor: pointer;
+  border: none; transition: all 0.2s;
+}
+.unit-tab.u1 { background: var(--accent); color: #fff; }
+.unit-tab.u2 { background: var(--u2); color: #fff; }
+/* SECTIONS */
+.unit { padding: 3rem 2rem; max-width: 900px; margin: 0 auto; }
+.unit-header {
+  padding: 2rem; border-radius: 16px; margin-bottom: 2.5rem;
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.unit-header.u1 { background: linear-gradient(135deg,#d8f3dc,#b7e4c7); }
+.unit-header.u2 { background: linear-gradient(135deg,#e9d8fd,#c77dff22); }
+.unit-header .num { font-family: 'Instrument Serif', serif; font-size: 4rem; opacity: 0.3; line-height: 1; }
+.unit-header h2 { font-family: 'Instrument Serif', serif; font-size: 1.8rem; }
+.unit-header p { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+/* TOPIC CARDS */
+.topic-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+.topic-header {
+  padding: 1.4rem 1.8rem;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 1rem;
+  border-bottom: 1px solid transparent;
+  transition: background 0.2s;
+  user-select: none;
+}
+.topic-header:hover { background: #faf9f5; }
+.topic-header.open { border-bottom-color: var(--border); }
+.topic-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 0.8rem; flex-shrink: 0;
+}
+.topic-num.u1 { background: #d8f3dc; color: var(--accent); }
+.topic-num.u2 { background: var(--u2light); color: var(--u2); }
+.topic-header h3 { font-size: 1rem; font-weight: 600; flex: 1; }
+.topic-header .hrs { font-size: 0.78rem; color: var(--muted); background: #f0ede5; padding: 0.2rem 0.6rem; border-radius: 999px; }
+.chevron { transition: transform 0.3s; font-size: 0.7rem; color: var(--muted); }
+.chevron.open { transform: rotate(180deg); }
+.topic-body { display: none; padding: 1.8rem; }
+.topic-body.open { display: block; }
+/* CONTENT TABS */
+.content-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+.content-tab {
+  padding: 0.6rem 1.2rem; font-size: 0.82rem; font-weight: 500;
+  cursor: pointer; border-bottom: 2px solid transparent;
+  color: var(--muted); transition: all 0.2s;
+}
+.content-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+.content-panel { display: none; }
+.content-panel.active { display: block; }
+/* KNOWLEDGE POINTS */
+.knowledge { }
+.knowledge h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 1rem; }
+.k-item {
+  display: flex; gap: 0.8rem; padding: 0.7rem 0;
+  border-bottom: 1px solid #f0ede5; align-items: flex-start;
+}
+.k-item:last-child { border-bottom: none; }
+.k-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 0.5rem; flex-shrink: 0; }
+.k-dot.u2 { background: var(--u2); }
+.k-item p { font-size: 0.88rem; }
+/* INTERACTIVES */
+.interactive-zone {
+  background: #fafaf8;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+.interactive-zone h4 {
+  font-size: 0.75rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--accent);
+  margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.4rem;
+}
+.interactive-zone h4::before { content: '⚡'; font-size: 0.85rem; }
+/* CONTROLS */
+.ctrl-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.ctrl-label { font-size: 0.82rem; color: var(--muted); min-width: 100px; }
+.slider { flex: 1; min-width: 140px; accent-color: var(--accent); }
+.ctrl-val { font-size: 0.82rem; font-weight: 600; min-width: 60px; }
+.btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+button.pill {
+  padding: 0.4rem 1rem; border-radius: 999px;
+  border: 1px solid var(--border); background: #fff;
+  font-size: 0.8rem; cursor: pointer; font-family: inherit;
+  transition: all 0.15s;
+}
+button.pill:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.pill.u2 { }
+button.pill.u2:hover, button.pill.u2.active { background: var(--u2); border-color: var(--u2); color: #fff; }
+/* CANVAS / VIZ */
+canvas { display: block; width: 100%; border-radius: 8px; }
+.viz-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+.stat-row { display: flex; gap: 1rem; margin: 1rem 0; flex-wrap: wrap; }
+.stat { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem 1rem; flex: 1; min-width: 100px; }
+.stat .val { font-size: 1.4rem; font-weight: 600; color: var(--accent); }
+.stat .lbl { font-size: 0.75rem; color: var(--muted); }
+.stat.u2 .val { color: var(--u2); }
+/* MICROSCOPE / ORGANELLES */
+.cell-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px,1fr)); gap: 0.6rem; margin: 1rem 0; }
+.organelle-card {
+  border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 0.7rem 0.5rem; text-align: center; cursor: pointer;
+  transition: all 0.2s; background: #fff;
+}
+.organelle-card:hover, .organelle-card.selected { border-color: var(--accent); background: #f0fdf4; }
+.organelle-card .icon { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.organelle-card .name { font-size: 0.72rem; font-weight: 600; }
+.organelle-info { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 1rem; margin-top: 1rem; min-height: 60px; font-size: 0.85rem; }
+/* MEMBRANE */
+.membrane-svg { width: 100%; }
+/* DIFFUSION */
+.diff-canvas-wrap { position: relative; }
+/* ENZYME */
+.enzyme-graph { position: relative; }
+/* IMMUNE */
+.immune-stage { display: flex; gap: 1rem; flex-wrap: wrap; }
+.im-card { flex: 1; min-width: 140px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; font-size: 0.78rem; }
+.im-card h5 { font-weight: 600; margin-bottom: 0.3rem; }
+/* EPIDEMIC SIM */
+.epi-legend { display: flex; gap: 1rem; font-size: 0.75rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+.epi-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 3px; vertical-align: middle; }
+/* STOMATA */
+.stomata-compare { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; }
+.stomata-cell { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; text-align: center; }
+.stomata-cell h5 { font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem; }
+/* NEURON */
+.neuron-svg { width: 100%; }
+/* FEEDBACK */
+.fb-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 0.8rem; }
+.fb-card h5 { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.4rem; }
+/* Quiz */
+.quiz-q { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin-bottom: 0.8rem; }
+.quiz-q p { font-weight: 500; font-size: 0.9rem; margin-bottom: 0.7rem; }
+.quiz-opts { display: flex; flex-direction: column; gap: 0.4rem; }
+.quiz-opt { padding: 0.5rem 0.8rem; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 0.82rem; transition: all 0.15s; background: #fff; text-align:left; font-family: inherit; width:100%; }
+.quiz-opt:hover { border-color: var(--accent); }
+.quiz-opt.correct { background: #d8f3dc; border-color: var(--accent); }
+.quiz-opt.wrong { background: #ffe4e1; border-color: #e76f51; }
+.quiz-opt.disabled { pointer-events: none; }
+.quiz-fb { font-size: 0.78rem; margin-top: 0.4rem; color: var(--muted); }
+/* Stem cell */
+.stem-tree { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.stem-node { display: flex; flex-direction: column; align-items: center; }
+.stem-row { display: flex; gap: 1rem; justify-content: center; }
+.snode { padding: 0.4rem 0.9rem; border-radius: 6px; font-size: 0.72rem; font-weight: 600; text-align: center; min-width: 90px; }
+.sline { width: 1px; height: 20px; background: var(--border); }
+.sline-h { height: 1px; background: var(--border); flex: 1; }
+/* PLANT PHYS */
+.plant-svg { width: 100%; }
+/* GLOSSARY tags */
+.tag { display: inline-block; background: #e8f5e9; color: var(--accent); border-radius: 4px; padding: 0.1rem 0.4rem; font-size: 0.75rem; font-weight: 600; margin-right: 0.3rem; }
+.tag.u2 { background: var(--u2light); color: var(--u2); }
+/* Section scroll target */
+section[id] { scroll-margin-top: 50px; }
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2rem; }
+  .stomata-compare { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">🧬 Bio11</span>
+  <a href="#u1t1" class="unit1">Cells</a>
+  <a href="#u1t2" class="unit1">Exchange</a>
+  <a href="#u1t3" class="unit1">Energy</a>
+  <a href="#u2t1" class="unit2">Homeostasis</a>
+  <a href="#u2t2" class="unit2">Infection</a>
+</nav>
+
+<div class="hero">
+  <h1>Year 11 Biology</h1>
+  <p>Interactive Study Hub — Units 1 &amp; 2 &nbsp;·&nbsp; ATAR</p>
+  <div class="unit-tabs">
+    <button class="unit-tab u1" onclick="scrollToSection('#u1')">Unit 1 — Life Forms</button>
+    <button class="unit-tab u2" onclick="scrollToSection('#u2')">Unit 2 — Regulation &amp; Disease</button>
+  </div>
+</div>
+
+<!-- ============================== UNIT 1 ============================== -->
+<div id="u1" class="unit">
+  <div class="unit-header u1">
+    <div class="num">1</div>
+    <div>
+      <h2>Unit 1 — Life Forms</h2>
+      <p>Cells, exchange of nutrients &amp; wastes, cellular energy &amp; plant physiology — 45 hours total</p>
+    </div>
+  </div>
+
+  <!-- TOPIC 1 -->
+  <section id="u1t1">
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic('t1')">
+      <div class="topic-num u1">1</div>
+      <h3>Cells as the basis of life</h3>
+      <span class="hrs">15 hrs</span>
+      <span class="chevron" id="chev-t1">▼</span>
+    </div>
+    <div class="topic-body" id="body-t1">
+      <div class="content-tabs">
+        <div class="content-tab active" onclick="showTab('t1','notes')">Notes</div>
+        <div class="content-tab" onclick="showTab('t1','interactive')">Interactives</div>
+        <div class="content-tab" onclick="showTab('t1','quiz')">Quiz</div>
+      </div>
+
+      <!-- NOTES -->
+      <div class="content-panel active" id="t1-notes">
+        <div class="knowledge">
+          <h4>Key Concepts</h4>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Prokaryotes</strong> lack a nucleus &amp; membrane-bound organelles (e.g. bacteria). <strong>Eukaryotes</strong> have a nucleus and complex organelles (animals, plants, fungi).</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Cell organelles &amp; functions:</strong> Nucleus (DNA storage/gene expression), Mitochondria (ATP via aerobic respiration), Rough ER (protein synthesis &amp; transport), Smooth ER (lipid synthesis, detox), Ribosomes (protein synthesis), Golgi apparatus (protein modification &amp; packaging), Lysosomes (intracellular digestion), Vacuoles (storage/turgor), Chloroplasts (photosynthesis — plants only).</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Stem cells</strong> arise via mitosis. <span class="tag">Totipotent</span> (any cell type, e.g. zygote) → <span class="tag">Pluripotent</span> (most body cells, e.g. embryonic stem cells) → <span class="tag">Multipotent</span> (related types, e.g. haematopoietic) → <span class="tag">Unipotent</span> (one type, e.g. muscle stem cells).</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Hierarchy:</strong> Cells → Tissues → Organs → Systems. Digestive &amp; circulatory systems obtain nutrients; Respiratory &amp; circulatory exchange gases; Respiratory, circulatory &amp; excretory remove wastes.</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Fluid mosaic model:</strong> Phospholipid bilayer with embedded proteins, cholesterol (stability) and glycoproteins (cell signalling/recognition).</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Membrane transport:</strong> Osmosis (water via concentration gradient), Simple diffusion (small nonpolar molecules), Facilitated diffusion (channel proteins, no energy), Active transport (protein pump, ATP required), Endocytosis/Exocytosis (vesicle-mediated bulk transport).</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>SA:V ratio:</strong> As cell size increases, SA:V ratio decreases, limiting diffusion efficiency. Small cells exchange substances more efficiently.</p></div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVES -->
+      <div class="content-panel" id="t1-interactive">
+
+        <!-- 1A: Organelle Explorer -->
+        <div class="interactive-zone">
+          <h4>Organelle Explorer — Click to Identify</h4>
+          <div class="cell-grid">
+            <div class="organelle-card" onclick="showOrganelle('nucleus',this)"><div class="icon">🔵</div><div class="name">Nucleus</div></div>
+            <div class="organelle-card" onclick="showOrganelle('mito',this)"><div class="icon">🟤</div><div class="name">Mitochondria</div></div>
+            <div class="organelle-card" onclick="showOrganelle('rer',this)"><div class="icon">📜</div><div class="name">Rough ER</div></div>
+            <div class="organelle-card" onclick="showOrganelle('ser',this)"><div class="icon">〰️</div><div class="name">Smooth ER</div></div>
+            <div class="organelle-card" onclick="showOrganelle('ribo',this)"><div class="icon">🟡</div><div class="name">Ribosomes</div></div>
+            <div class="organelle-card" onclick="showOrganelle('golgi',this)"><div class="icon">📦</div><div class="name">Golgi</div></div>
+            <div class="organelle-card" onclick="showOrganelle('lyso',this)"><div class="icon">💜</div><div class="name">Lysosomes</div></div>
+            <div class="organelle-card" onclick="showOrganelle('vac',this)"><div class="icon">⬜</div><div class="name">Vacuole</div></div>
+            <div class="organelle-card" onclick="showOrganelle('chloro',this)"><div class="icon">🟢</div><div class="name">Chloroplast</div></div>
+          </div>
+          <div class="organelle-info" id="organelle-info">Click an organelle above to see its structure and function.</div>
+        </div>
+
+        <!-- 1B: SA:V Ratio Investigation -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>SA:V Ratio — Rate of Diffusion Investigation</h4>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">Simulate agar cubes of different sizes placed in indicator solution. Adjust cube size and watch how deeply the colour penetrates over time.</p>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Cube side (mm):</span>
+            <input type="range" class="slider" min="1" max="6" value="2" id="savSlider" oninput="updateSAV()">
+            <span class="ctrl-val" id="savVal">2 mm</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><div class="val" id="saVal">24</div><div class="lbl">Surface Area (mm²)</div></div>
+            <div class="stat"><div class="val" id="vVal">8</div><div class="lbl">Volume (mm³)</div></div>
+            <div class="stat"><div class="val" id="savRatVal">3.00</div><div class="lbl">SA:V Ratio</div></div>
+            <div class="stat"><div class="val" id="diffPct">100%</div><div class="lbl">% Diffused (10 min)</div></div>
+          </div>
+          <canvas id="savCanvas" height="180"></canvas>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.5rem;">Pink = phenolphthalein-stained agar. Colour change penetrates ~1 mm from each surface per 10 min. Undiffused core shown in pale pink.</p>
+        </div>
+
+        <!-- 1C: Membrane Transport -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Cell Membrane — Transport Types</h4>
+          <div class="btn-row" id="transportBtns">
+            <button class="pill active" onclick="setTransport('osmosis',this)">Osmosis</button>
+            <button class="pill" onclick="setTransport('simple',this)">Simple Diffusion</button>
+            <button class="pill" onclick="setTransport('facilitated',this)">Facilitated Diffusion</button>
+            <button class="pill" onclick="setTransport('active',this)">Active Transport</button>
+            <button class="pill" onclick="setTransport('endo',this)">Endocytosis</button>
+            <button class="pill" onclick="setTransport('exo',this)">Exocytosis</button>
+          </div>
+          <canvas id="membraneCanvas" height="220"></canvas>
+          <div id="transportInfo" style="font-size:0.82rem;color:var(--muted);margin-top:0.6rem;"></div>
+        </div>
+
+        <!-- 1D: Stem Cell Differentiation -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Stem Cell Differentiation Hierarchy</h4>
+          <div id="stemTree" style="padding:0.5rem 0;overflow-x:auto;">
+            <!-- drawn by JS -->
+          </div>
+        </div>
+
+        <!-- 1E: Magnification Calculator -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Microscope — Magnification &amp; Field of View Calculator</h4>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Eyepiece (×):</span>
+            <select id="eyepiece" onchange="calcMag()" style="padding:0.3rem 0.5rem;border:1px solid var(--border);border-radius:6px;font-family:inherit;">
+              <option>10</option><option>15</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Objective (×):</span>
+            <select id="objective" onchange="calcMag()" style="padding:0.3rem 0.5rem;border:1px solid var(--border);border-radius:6px;font-family:inherit;">
+              <option>4</option><option>10</option><option>40</option><option selected>100</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">FoV Diam. at ×10 obj (mm):</span>
+            <input type="number" id="fovBase" value="1.8" step="0.1" oninput="calcMag()" style="width:80px;padding:0.3rem 0.5rem;border:1px solid var(--border);border-radius:6px;font-family:inherit;">
+          </div>
+          <div class="stat-row">
+            <div class="stat"><div class="val" id="totalMag">1000</div><div class="lbl">Total Magnification (×)</div></div>
+            <div class="stat"><div class="val" id="fovCalc">0.18 mm</div><div class="lbl">Field of View Diameter</div></div>
+          </div>
+          <p style="font-size:0.78rem;color:var(--muted);">Formula: Total mag = Eyepiece × Objective &nbsp;|&nbsp; FoV = FoV_base × (obj_base / obj_selected)</p>
+        </div>
+
+      </div><!-- /interactive -->
+
+      <!-- QUIZ -->
+      <div class="content-panel" id="t1-quiz">
+        <div id="quizT1"></div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- TOPIC 2 -->
+  <section id="u1t2">
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic('t2')">
+      <div class="topic-num u1">2</div>
+      <h3>Exchange of nutrients and wastes</h3>
+      <span class="hrs">15 hrs</span>
+      <span class="chevron" id="chev-t2">▼</span>
+    </div>
+    <div class="topic-body" id="body-t2">
+      <div class="content-tabs">
+        <div class="content-tab active" onclick="showTab('t2','notes')">Notes</div>
+        <div class="content-tab" onclick="showTab('t2','interactive')">Interactives</div>
+        <div class="content-tab" onclick="showTab('t2','quiz')">Quiz</div>
+      </div>
+
+      <div class="content-panel active" id="t2-notes">
+        <div class="knowledge">
+          <h4>Key Concepts</h4>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Macromolecules:</strong> Carbohydrates (C:H:O, energy/structure), Proteins (amino acids, structural/enzymatic), Lipids (fatty acids + glycerol, membrane/energy storage).</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Digestive enzymes:</strong> Amylase (starch → maltose), Protease (proteins → amino acids), Lipase (lipids → fatty acids + glycerol).</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Villi:</strong> Finger-like projections lining the small intestine. Increase SA for absorption. Contain capillaries and lacteals. Microvilli form the brush border for even greater SA.</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Nephron:</strong> Glomerulus (high-pressure filtration) → Bowman's capsule (collects filtrate) → Proximal tubule (reabsorbs glucose, AA, ions) → Loop of Henle (concentration gradient) → Distal tubule (fine-tuning) → Collecting duct (ADH-controlled water reabsorption).</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Enzymes — active site:</strong> Specific complementary shape to substrate. <span class="tag">Lock-and-key:</span> rigid fit. <span class="tag">Induced-fit:</span> active site slightly changes shape on substrate binding (more accurate model).</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Enzyme activity factors:</strong> Temperature (↑ rate until denaturation), pH (optimum varies — pepsin pH 2, amylase pH 7), Inhibitors (competitive block active site; non-competitive change enzyme shape), Substrate concentration (↑ rate until saturation).</p></div>
+        </div>
+      </div>
+
+      <div class="content-panel" id="t2-interactive">
+        <!-- 2A: Enzyme Rate Simulator -->
+        <div class="interactive-zone">
+          <h4>Enzyme Activity Investigation — Adjust Variables</h4>
+          <div class="btn-row" id="enzymeVarBtns">
+            <button class="pill active" onclick="setEnzymeVar('temp',this)">Temperature</button>
+            <button class="pill" onclick="setEnzymeVar('ph',this)">pH</button>
+            <button class="pill" onclick="setEnzymeVar('sub',this)">Substrate Conc.</button>
+            <button class="pill" onclick="setEnzymeVar('inhib',this)">Inhibitor</button>
+          </div>
+          <div class="ctrl-row" id="enzymeCtrlRow">
+            <span class="ctrl-label" id="enzymeCtrlLabel">Temperature (°C):</span>
+            <input type="range" class="slider" min="0" max="100" value="37" id="enzymeSlider" oninput="updateEnzymeGraph()">
+            <span class="ctrl-val" id="enzymeSliderVal">37°C</span>
+          </div>
+          <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:0.5rem;">
+            <canvas id="enzymeCanvas" height="200"></canvas>
+          </div>
+          <div id="enzymeInfo" style="font-size:0.82rem;color:var(--muted);margin-top:0.6rem;"></div>
+        </div>
+
+        <!-- 2B: Nephron Diagram -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Nephron — Click Each Region</h4>
+          <svg id="nephronSvg" viewBox="0 0 500 320" style="width:100%;background:#fff;border-radius:8px;border:1px solid var(--border);">
+            <!-- Nephron illustrated as SVG path with clickable regions -->
+            <defs>
+              <marker id="na" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5"/>
+              </marker>
+            </defs>
+            <!-- Glomerulus -->
+            <circle cx="80" cy="80" r="32" fill="#fde68a" stroke="#d97706" stroke-width="1.5" class="nephron-part" onclick="showNephron('glom')" style="cursor:pointer"/>
+            <text x="80" y="80" text-anchor="middle" dominant-baseline="central" style="font-size:9px;font-weight:600;fill:#92400e">Glomerulus</text>
+            <!-- Bowman's capsule -->
+            <circle cx="80" cy="80" r="46" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 2" class="nephron-part" onclick="showNephron('bowman')" style="cursor:pointer"/>
+            <text x="80" y="134" text-anchor="middle" style="font-size:8px;fill:#92400e">Bowman's capsule</text>
+            <!-- Proximal tubule -->
+            <path d="M126 80 Q180 50 200 90 Q220 130 170 150 Q140 160 135 140" fill="none" stroke="#60a5fa" stroke-width="8" stroke-linecap="round" class="nephron-part" onclick="showNephron('prox')" style="cursor:pointer"/>
+            <text x="195" y="60" style="font-size:8px;fill:#1d4ed8;font-weight:600">Proximal tubule</text>
+            <!-- Loop of Henle descending -->
+            <path d="M135 140 Q130 200 160 250 Q185 280 210 250" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" class="nephron-part" onclick="showNephron('loop')" style="cursor:pointer"/>
+            <!-- Loop of Henle ascending -->
+            <path d="M210 250 Q240 280 260 250 Q280 200 270 140" fill="none" stroke="#86efac" stroke-width="8" stroke-linecap="round" class="nephron-part" onclick="showNephron('loop')" style="cursor:pointer"/>
+            <text x="200" y="295" text-anchor="middle" style="font-size:8px;fill:#15803d;font-weight:600">Loop of Henle</text>
+            <!-- Distal tubule -->
+            <path d="M270 140 Q300 100 330 110 Q360 120 350 90 Q340 60 310 70 Q280 75 275 95" fill="none" stroke="#f9a8d4" stroke-width="8" stroke-linecap="round" class="nephron-part" onclick="showNephron('dist')" style="cursor:pointer"/>
+            <text x="340" y="55" style="font-size:8px;fill:#9d174d;font-weight:600">Distal tubule</text>
+            <!-- Collecting duct -->
+            <path d="M275 95 Q280 140 282 200 Q284 260 285 310" fill="none" stroke="#c084fc" stroke-width="9" stroke-linecap="round" class="nephron-part" onclick="showNephron('collect')" style="cursor:pointer"/>
+            <text x="310" y="280" style="font-size:8px;fill:#6b21a8;font-weight:600">Collecting duct</text>
+            <!-- Legend: high/low concentration -->
+            <rect x="380" y="200" width="110" height="60" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
+            <text x="388" y="217" style="font-size:8px;fill:#374151;font-weight:600">Filtrate flow</text>
+            <text x="388" y="232" style="font-size:7px;fill:#6b7280">→ Glomerular filtration</text>
+            <text x="388" y="246" style="font-size:7px;fill:#6b7280">→ Selective reabsorption</text>
+            <text x="388" y="260" style="font-size:7px;fill:#6b7280">→ Secretion → Urine</text>
+          </svg>
+          <div id="nephronInfo" style="margin-top:0.6rem;font-size:0.82rem;background:#f9fafb;border:1px solid var(--border);border-radius:8px;padding:0.8rem;color:var(--muted);">Click a region of the nephron to learn its function.</div>
+        </div>
+
+        <!-- 2C: Lock & Key vs Induced Fit -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Lock-and-Key vs Induced-Fit — Animated Comparison</h4>
+          <div class="btn-row">
+            <button class="pill active" id="lkBtn" onclick="setEnzymeModel('lk')">Lock &amp; Key</button>
+            <button class="pill" id="ifBtn" onclick="setEnzymeModel('if')">Induced Fit</button>
+          </div>
+          <canvas id="enzymeModelCanvas" height="160"></canvas>
+          <div id="enzymeModelInfo" style="font-size:0.82rem;color:var(--muted);margin-top:0.5rem;"></div>
+        </div>
+
+      </div>
+
+      <div class="content-panel" id="t2-quiz">
+        <div id="quizT2"></div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- TOPIC 3 -->
+  <section id="u1t3">
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic('t3')">
+      <div class="topic-num u1">3</div>
+      <h3>Cellular energy, gas exchange &amp; plant physiology</h3>
+      <span class="hrs">15 hrs</span>
+      <span class="chevron" id="chev-t3">▼</span>
+    </div>
+    <div class="topic-body" id="body-t3">
+      <div class="content-tabs">
+        <div class="content-tab active" onclick="showTab('t3','notes')">Notes</div>
+        <div class="content-tab" onclick="showTab('t3','interactive')">Interactives</div>
+        <div class="content-tab" onclick="showTab('t3','quiz')">Quiz</div>
+      </div>
+
+      <div class="content-panel active" id="t3-notes">
+        <div class="knowledge">
+          <h4>Key Concepts</h4>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Catabolism</strong> breaks down complex molecules (releases energy). <strong>Anabolism</strong> builds complex molecules (uses energy). ATP couples the two.</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Aerobic respiration:</strong> Glycolysis (cytoplasm, glucose → pyruvate, net 2 ATP) → Krebs cycle (mitochondrial matrix, CO₂ released) → Electron transport chain (inner mitochondrial membrane, 32-34 ATP + H₂O). Overall: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 36–38 ATP.</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Anaerobic respiration:</strong> No oxygen. Glycolysis only (2 ATP). Products: lactic acid (animals) or ethanol + CO₂ (yeast).</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Gas exchange — alveoli:</strong> Large SA, thin walls (1 cell), moist surface, rich capillary network. O₂ diffuses from alveolus → blood; CO₂ blood → alveolus (down concentration gradients).</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Photosynthesis:</strong> Light-dependent reactions (thylakoid membranes, light → ATP + NADPH + O₂) → Light-independent/Calvin cycle (stroma, CO₂ fixed → glucose). Overall: 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂.</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Xylem</strong> (dead, lignified cells) transports water &amp; minerals up (cohesion-tension). <strong>Phloem</strong> (living sieve tube cells + companion cells) transports sugars bi-directionally (pressure flow).</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Stomata:</strong> Guard cells swell (turgid) → stomata open (K⁺ influx, water follows). Stomata close when guard cells lose water (ABA signal, drought). Gas exchange &amp; transpiration occur through stomata.</p></div>
+          <div class="k-item"><div class="k-dot"></div><p><strong>Transpiration rate</strong> affected by: light intensity (↑ stomata open), temperature (↑ evaporation), wind (removes water vapour), humidity (↑ humidity, ↓ rate).</p></div>
+        </div>
+      </div>
+
+      <div class="content-panel" id="t3-interactive">
+
+        <!-- 3A: Respiration Pathway -->
+        <div class="interactive-zone">
+          <h4>Aerobic Respiration — Step-by-Step</h4>
+          <div id="respSteps">
+            <div class="btn-row">
+              <button class="pill active" id="rStep1" onclick="showRespStep(1)">1. Glycolysis</button>
+              <button class="pill" id="rStep2" onclick="showRespStep(2)">2. Krebs Cycle</button>
+              <button class="pill" id="rStep3" onclick="showRespStep(3)">3. ETC</button>
+              <button class="pill" id="rStep4" onclick="showRespStep(4)">Summary</button>
+            </div>
+          </div>
+          <div id="respStepInfo" style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;margin-top:0.5rem;font-size:0.85rem;"></div>
+        </div>
+
+        <!-- 3B: Transpiration Investigation -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Transpiration Rate Investigation</h4>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">Adjust environmental conditions and observe the simulated rate of water loss from a leaf.</p>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Light (klux):</span>
+            <input type="range" class="slider" min="0" max="100" value="50" id="lightSlider" oninput="updateTranspiration()">
+            <span class="ctrl-val" id="lightVal">50</span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Temp (°C):</span>
+            <input type="range" class="slider" min="5" max="45" value="25" id="tempSlider" oninput="updateTranspiration()">
+            <span class="ctrl-val" id="tempVal">25</span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Wind (km/h):</span>
+            <input type="range" class="slider" min="0" max="30" value="5" id="windSlider" oninput="updateTranspiration()">
+            <span class="ctrl-val" id="windVal">5</span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Humidity (%):</span>
+            <input type="range" class="slider" min="0" max="100" value="50" id="humSlider" oninput="updateTranspiration()">
+            <span class="ctrl-val" id="humVal">50</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><div class="val" id="transpRate">—</div><div class="lbl">Rel. Transpiration Rate</div></div>
+            <div class="stat"><div class="val" id="stoOpen">—</div><div class="lbl">Stomata Opening</div></div>
+          </div>
+          <canvas id="transpCanvas" height="180"></canvas>
+        </div>
+
+        <!-- 3C: Photosynthesis vs Respiration -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Photosynthesis &amp; Respiration — Net Gas Exchange</h4>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Light intensity:</span>
+            <input type="range" class="slider" min="0" max="100" value="60" id="psLightSlider" oninput="updatePSGraph()">
+            <span class="ctrl-val" id="psLightVal">60</span>
+          </div>
+          <canvas id="psCanvas" height="180"></canvas>
+          <div id="psInfo" style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem;"></div>
+        </div>
+
+      </div>
+
+      <div class="content-panel" id="t3-quiz">
+        <div id="quizT3"></div>
+      </div>
+    </div>
+  </div>
+  </section>
+</div>
+
+<!-- ============================== UNIT 2 ============================== -->
+<div id="u2" class="unit">
+  <div class="unit-header u2">
+    <div class="num">2</div>
+    <div>
+      <h2>Unit 2 — Regulation &amp; Disease</h2>
+      <p>Homeostasis, infectious disease &amp; epidemiology — 45 hours total</p>
+    </div>
+  </div>
+
+  <!-- U2 TOPIC 1 -->
+  <section id="u2t1">
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic('u2t1')">
+      <div class="topic-num u2">1</div>
+      <h3>Homeostasis</h3>
+      <span class="hrs">24 hrs</span>
+      <span class="chevron" id="chev-u2t1">▼</span>
+    </div>
+    <div class="topic-body" id="body-u2t1">
+      <div class="content-tabs">
+        <div class="content-tab active" onclick="showTab('u2t1','notes')">Notes</div>
+        <div class="content-tab" onclick="showTab('u2t1','interactive')">Interactives</div>
+        <div class="content-tab" onclick="showTab('u2t1','quiz')">Quiz</div>
+      </div>
+
+      <div class="content-panel active" id="u2t1-notes">
+        <div class="knowledge">
+          <h4>Key Concepts</h4>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Negative feedback:</strong> Stimulus detected → receptor → control centre → effector → response opposes change → homeostasis restored.</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Sensory receptors:</strong> Chemoreceptors (chemicals), Thermoreceptors (temperature), Mechanoreceptors (pressure/touch), Photoreceptors (light), Nociceptors (pain).</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Neuron structure:</strong> Dendrites (receive signals) → Cell body/soma → Axon (transmit impulse) → Myelin sheath (speeds transmission, nodes of Ranvier) → Axon terminal → Synapse.</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Action potential:</strong> Depolarisation (Na⁺ in) → Repolarisation (K⁺ out) → Refractory period. Propagates along axon via saltatory conduction in myelinated neurons.</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Synaptic transmission:</strong> Neurotransmitter released from presynaptic vesicles → diffuses across synaptic cleft → binds receptors on postsynaptic neuron → signal transduction.</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Hormones</strong> travel in blood/lymph. Receptor binding alters cell activity. Sensitivity ∝ number of receptors displayed.</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Thermoregulation (humans):</strong> Too hot: vasodilation, sweating. Too cold: vasoconstriction, shivering, piloerection. Hypothalamus = control centre.</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Osmoregulation:</strong> ↓ blood water → hypothalamus detects → posterior pituitary releases ADH → collecting duct reabsorbs more water → urine concentrated. Reversed when hydrated.</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Plant water balance:</strong> Stomata (gas exchange/transpiration), Vacuoles (turgor), Cuticle (reduces evaporation), Abscisic acid (ABA — closes stomata under drought).</p></div>
+        </div>
+      </div>
+
+      <div class="content-panel" id="u2t1-interactive">
+
+        <!-- U2-1A: Negative Feedback Simulator -->
+        <div class="interactive-zone">
+          <h4>Negative Feedback — Human Thermoregulation</h4>
+          <div class="ctrl-row">
+            <span class="ctrl-label">External Temp (°C):</span>
+            <input type="range" class="slider" min="0" max="50" value="37" id="envTempSlider" oninput="updateThermoSim()">
+            <span class="ctrl-val" id="envTempVal">37°C</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat u2"><div class="val" id="coreTemp">37.0</div><div class="lbl">Core Body Temp (°C)</div></div>
+            <div class="stat u2"><div class="val" id="thermoResponse">—</div><div class="lbl">Primary Response</div></div>
+          </div>
+          <canvas id="thermoCanvas" height="180"></canvas>
+          <div id="thermoInfo" style="font-size:0.82rem;color:var(--muted);margin-top:0.6rem;"></div>
+        </div>
+
+        <!-- U2-1B: ADH Osmoregulation -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Osmoregulation — ADH Feedback Loop</h4>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Blood osmolarity:</span>
+            <input type="range" class="slider" min="250" max="350" value="290" id="osmoSlider" oninput="updateOsmo()">
+            <span class="ctrl-val" id="osmoVal">290 mOsm/L</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat u2"><div class="val" id="adhLevel">—</div><div class="lbl">ADH Level</div></div>
+            <div class="stat u2"><div class="val" id="urineConc">—</div><div class="lbl">Urine Concentration</div></div>
+          </div>
+          <div id="osmoFeedback" style="font-size:0.82rem;background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;margin-top:0.5rem;"></div>
+        </div>
+
+        <!-- U2-1C: Neuron Action Potential -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Action Potential — Membrane Voltage over Time</h4>
+          <button class="pill" onclick="fireActionPotential()" style="margin-bottom:0.8rem;">Fire stimulus ▶</button>
+          <canvas id="apCanvas" height="180"></canvas>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:0.4rem;">Na⁺ = depolarisation, K⁺ = repolarisation, refractory period prevents backward propagation.</div>
+        </div>
+
+        <!-- U2-1D: Stomata comparison -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Stomata Distribution — Plants from Different Environments</h4>
+          <div class="stomata-compare" id="stomataCompare">
+            <!-- filled by JS -->
+          </div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:0.7rem;">Xerophytes reduce stomata number &amp; move them to lower surface / sunken crypts. Hydrophytes may have stomata on upper surface only.</p>
+        </div>
+
+      </div>
+
+      <div class="content-panel" id="u2t1-quiz">
+        <div id="quizU2T1"></div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- U2 TOPIC 2 -->
+  <section id="u2t2">
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleTopic('u2t2')">
+      <div class="topic-num u2">2</div>
+      <h3>Infectious disease &amp; epidemiology</h3>
+      <span class="hrs">21 hrs</span>
+      <span class="chevron" id="chev-u2t2">▼</span>
+    </div>
+    <div class="topic-body" id="body-u2t2">
+      <div class="content-tabs">
+        <div class="content-tab active" onclick="showTab('u2t2','notes')">Notes</div>
+        <div class="content-tab" onclick="showTab('u2t2','interactive')">Interactives</div>
+        <div class="content-tab" onclick="showTab('u2t2','quiz')">Quiz</div>
+      </div>
+
+      <div class="content-panel active" id="u2t2-notes">
+        <div class="knowledge">
+          <h4>Key Concepts</h4>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Pathogens:</strong> Prions (misfolded proteins, e.g. BSE), Viruses (non-living, use host machinery), Bacteria (prokaryotes, many harmless), Fungi, Protists (e.g. Plasmodium/malaria), Parasites (e.g. tapeworms).</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Pathogenesis factors:</strong> Adherence factors (attach to host cells), Invasion factors (enter cells), Capsules (evade immune recognition), Toxins (exotoxins secreted, endotoxins from cell wall).</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>3 lines of defence:</strong> (1) Skin &amp; mucous membranes (non-specific physical barrier). (2) Inflammatory response: prostaglandins → vasodilation, neutrophils, macrophages, natural killer cells. Complement system. (3) Adaptive immunity: Humoral (B cells → antibodies) + Cell-mediated (T cells: helper, cytotoxic, memory).</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Adaptive immune response:</strong> Antigen presented → Helper T cells activated → B cells → plasma cells produce antibodies → memory B cells. Cytotoxic T cells kill infected cells. Memory cells enable faster secondary response.</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Immunity types:</strong> Natural active (infection), Artificial active (vaccination), Natural passive (maternal antibodies), Artificial passive (injected antibodies).</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Disease spread factors:</strong> Pathogen persistence, transmission mechanism, population immunity level, individual mobility. Control: personal hygiene, contact tracing, quarantine, vaccination.</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>Plant innate immunity:</strong> Physical barriers (waxy cuticle, bark, leaf hairs). Chemical defences: plant defensins (antimicrobial peptides), toxins (alkaloids, tannins, phenolics).</p></div>
+          <div class="k-item"><div class="k-dot u2"></div><p><strong>First Nations knowledge:</strong> For thousands of years, Aboriginal &amp; Torres Strait Islander peoples have used plants such as tea tree (Melaleuca), eucalyptus, and kangaroo apple as natural antiseptics and bush medicines.</p></div>
+        </div>
+      </div>
+
+      <div class="content-panel" id="u2t2-interactive">
+
+        <!-- U2-2A: Epidemic SIR Simulator -->
+        <div class="interactive-zone">
+          <h4>Epidemic SIR Model — Disease Spread Simulator</h4>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">Simulate how vaccination rate, transmission rate, and mobility affect disease spread through a population.</p>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Transmission (β):</span>
+            <input type="range" class="slider" min="0.05" max="0.8" step="0.01" value="0.3" id="betaSlider" oninput="updateSIR()">
+            <span class="ctrl-val" id="betaVal">0.30</span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Recovery (γ):</span>
+            <input type="range" class="slider" min="0.02" max="0.4" step="0.01" value="0.1" id="gammaSlider" oninput="updateSIR()">
+            <span class="ctrl-val" id="gammaVal">0.10</span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Vaccination (%):</span>
+            <input type="range" class="slider" min="0" max="95" step="1" value="0" id="vaccSlider" oninput="updateSIR()">
+            <span class="ctrl-val" id="vaccVal">0%</span>
+          </div>
+          <div class="epi-legend">
+            <span><span class="epi-dot" style="background:#3b82f6"></span>Susceptible</span>
+            <span><span class="epi-dot" style="background:#ef4444"></span>Infected</span>
+            <span><span class="epi-dot" style="background:#22c55e"></span>Recovered/Immune</span>
+          </div>
+          <canvas id="sirCanvas" height="220"></canvas>
+          <div class="stat-row">
+            <div class="stat u2"><div class="val" id="r0Val">—</div><div class="lbl">R₀ (basic repro. number)</div></div>
+            <div class="stat u2"><div class="val" id="peakInf">—</div><div class="lbl">Peak infected (%)</div></div>
+            <div class="stat u2"><div class="val" id="totalInf">—</div><div class="lbl">Total infected (%)</div></div>
+          </div>
+        </div>
+
+        <!-- U2-2B: Antimicrobial Zone of Inhibition -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Antimicrobial Agent — Zone of Inhibition</h4>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">Simulate a Kirby-Bauer disk diffusion assay. Adjust concentration and observe zone size.</p>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Agent:</span>
+            <select id="agentSelect" onchange="updateZOI()" style="padding:0.3rem;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.82rem;">
+              <option value="amox">Amoxicillin</option>
+              <option value="cipro">Ciprofloxacin</option>
+              <option value="tetrac">Tetracycline</option>
+              <option value="tea">Tea tree oil</option>
+              <option value="eucalyptus">Eucalyptus extract</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Concentration:</span>
+            <input type="range" class="slider" min="1" max="10" value="5" id="concSlider" oninput="updateZOI()">
+            <span class="ctrl-val" id="concVal">5×</span>
+          </div>
+          <canvas id="zoiCanvas" height="220"></canvas>
+          <div id="zoiInfo" style="font-size:0.82rem;color:var(--muted);margin-top:0.5rem;"></div>
+        </div>
+
+        <!-- U2-2C: Immune Response Timeline -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Primary &amp; Secondary Immune Response</h4>
+          <div class="btn-row">
+            <button class="pill u2 active" id="immBtn1" onclick="showImmune('primary')">Primary Exposure</button>
+            <button class="pill u2" id="immBtn2" onclick="showImmune('secondary')">Secondary Exposure</button>
+          </div>
+          <canvas id="immuneCanvas" height="200"></canvas>
+          <div id="immuneInfo" style="font-size:0.82rem;color:var(--muted);margin-top:0.5rem;"></div>
+        </div>
+
+        <!-- U2-2D: Vaccine Development Steps -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Vaccine Development Pipeline</h4>
+          <div id="vaccSteps" style="display:flex;gap:0;flex-wrap:wrap;margin-bottom:0.8rem;">
+            <!-- steps inserted by JS -->
+          </div>
+          <div id="vaccStepInfo" style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;font-size:0.85rem;"></div>
+        </div>
+
+        <!-- U2-2E: Pathogen Identification -->
+        <div class="interactive-zone" style="margin-top:1rem;">
+          <h4>Pathogen Identification — Key Features</h4>
+          <div class="btn-row" id="pathogenBtns">
+            <button class="pill u2" onclick="showPathogen('prion',this)">Prion</button>
+            <button class="pill u2" onclick="showPathogen('virus',this)">Virus</button>
+            <button class="pill u2" onclick="showPathogen('bacteria',this)">Bacteria</button>
+            <button class="pill u2" onclick="showPathogen('fungi',this)">Fungi</button>
+            <button class="pill u2" onclick="showPathogen('protist',this)">Protist</button>
+            <button class="pill u2" onclick="showPathogen('parasite',this)">Parasite</button>
+          </div>
+          <div id="pathogenInfo" style="font-size:0.85rem;background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;min-height:60px;"></div>
+        </div>
+
+      </div>
+
+      <div class="content-panel" id="u2t2-quiz">
+        <div id="quizU2T2"></div>
+      </div>
+    </div>
+  </div>
+  </section>
+</div>
+
+<div style="text-align:center;padding:2rem;color:var(--muted);font-size:0.78rem;">
+  Year 11 Biology — Interactive Study Hub · Built for ATAR Biology students
+</div>
+
+<script>
+// ============================================================
+// UTILITIES
+// ============================================================
+function scrollToSection(id){document.querySelector(id).scrollIntoView({behavior:'smooth'});}
+function toggleTopic(id){
+  const body=document.getElementById('body-'+id);
+  const chev=document.getElementById('chev-'+id);
+  const hdr=body.previousElementSibling;
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  hdr.classList.toggle('open',!isOpen);
+  chev.classList.toggle('open',!isOpen);
+}
+function showTab(topicId,tabName){
+  const body=document.getElementById('body-'+topicId);
+  body.querySelectorAll('.content-tab').forEach((t,i)=>{
+    const panels=['notes','interactive','quiz'];
+    t.classList.toggle('active',panels[i]===tabName);
+  });
+  body.querySelectorAll('.content-panel').forEach(p=>{
+    p.classList.remove('active');
+  });
+  document.getElementById(topicId+'-'+tabName).classList.add('active');
+}
+
+// ============================================================
+// T1: ORGANELLES
+// ============================================================
+const organelleData={
+  nucleus:{name:'Nucleus',desc:'Contains DNA and controls gene expression. Surrounded by a double nuclear membrane with nuclear pores. Site of transcription (mRNA synthesis). Present in all eukaryotic cells.',cells:'All eukaryotic cells'},
+  mito:{name:'Mitochondria',desc:'Site of aerobic cellular respiration. Has inner (cristae) and outer membranes. Matrix contains enzymes for Krebs cycle; inner membrane has electron transport chain. Produces most cellular ATP.',cells:'High in metabolically active cells (muscle, liver)'},
+  rer:{name:'Rough Endoplasmic Reticulum',desc:'Studded with ribosomes. Site of protein synthesis and folding. Transports proteins to Golgi apparatus. Continuous with nuclear envelope.',cells:'Cells secreting proteins (e.g. pancreatic cells)'},
+  ser:{name:'Smooth Endoplasmic Reticulum',desc:'No ribosomes. Site of lipid and steroid hormone synthesis. Involved in detoxification of drugs and toxins. Stores calcium ions.',cells:'Liver cells, steroid-secreting cells'},
+  ribo:{name:'Ribosomes',desc:'Site of protein synthesis (translation). Made of rRNA + proteins. Free ribosomes make cytoplasmic proteins; bound ribosomes (on RER) make secretory/membrane proteins. Present in prokaryotes and eukaryotes.',cells:'All cells (prokaryotes & eukaryotes)'},
+  golgi:{name:'Golgi Apparatus',desc:'Receives vesicles from RER, modifies, packages and sorts proteins and lipids. Produces lysosomes. Ships vesicles to cell membrane or secretes proteins. Called the "post office" of the cell.',cells:'Secretory cells, all eukaryotes'},
+  lyso:{name:'Lysosomes',desc:'Contain hydrolytic enzymes. Digest waste materials, bacteria, and worn-out organelles (autophagy). Maintain acidic internal pH (~4.5). Dysfunction causes lysosomal storage diseases.',cells:'Animal cells, especially macrophages'},
+  vac:{name:'Vacuoles',desc:'Central vacuole in plant cells maintains turgor pressure — vital for structural support. In animals, smaller vacuoles store water, ions, or waste products.',cells:'Large in plant cells; small in animal cells'},
+  chloro:{name:'Chloroplasts',desc:'Site of photosynthesis. Has outer & inner membranes + thylakoid membranes (stacked = grana). Light reactions in thylakoids; Calvin cycle in stroma. Contains its own DNA (endosymbiotic origin).',cells:'Plant cells and algae ONLY'}
+};
+function showOrganelle(key, el){
+  document.querySelectorAll('.organelle-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  const d=organelleData[key];
+  document.getElementById('organelle-info').innerHTML=`<strong>${d.name}</strong><br><br>${d.desc}<br><br><em>Found in: ${d.cells}</em>`;
+}
+
+// ============================================================
+// T1: SA:V RATIO
+// ============================================================
+function updateSAV(){
+  const s=parseInt(document.getElementById('savSlider').value);
+  document.getElementById('savVal').textContent=s+' mm';
+  const sa=6*s*s, vol=s*s*s, ratio=sa/vol;
+  const diffD=1;
+  const innerSide=Math.max(0,s-2*diffD);
+  const diffFrac=innerSide>0?(innerSide*innerSide*innerSide)/vol:0;
+  const pct=Math.round((1-diffFrac)*100);
+  document.getElementById('saVal').textContent=sa;
+  document.getElementById('vVal').textContent=vol;
+  document.getElementById('savRatVal').textContent=ratio.toFixed(2);
+  document.getElementById('diffPct').textContent=pct+'%';
+  drawSAVCubes();
+}
+function drawSAVCubes(){
+  const canvas=document.getElementById('savCanvas');
+  if(!canvas.offsetWidth) return;
+  const dpr=window.devicePixelRatio||1;
+  const cssW=canvas.offsetWidth;
+  const cssH=220;
+  canvas.width=cssW*dpr; canvas.height=cssH*dpr;
+  canvas.style.height=cssH+'px';
+  const ctx=canvas.getContext('2d');
+  ctx.scale(dpr,dpr);
+  const W=cssW, H=cssH;
+  ctx.clearRect(0,0,W,H);
+
+  const sizes=[1,2,3,4,5,6];
+  const n=sizes.length;
+  const padL=10, padR=10, padTop=30, padBot=48;
+  const availW=W-padL-padR;
+  const cellW=availW/n;
+  const maxDrawH=H-padTop-padBot; // max cube height in px
+  const maxS=6;
+  const scale=maxDrawH/maxS; // px per mm
+
+  sizes.forEach((s,i)=>{
+    const drawH=s*scale;
+    const drawW=drawH; // square face
+    const cx=padL+cellW*i+cellW/2; // centre x of cell
+    const x0=cx-drawW/2;
+    const baseY=H-padBot;
+    const topY=baseY-drawH;
+    const diffD=1;
+
+    // ── Outer (diffused) square ──────────────────────────
+    ctx.fillStyle='#f87171';
+    ctx.fillRect(x0, topY, drawW, drawH);
+
+    // ── Inner (undiffused) core ──────────────────────────
+    const innerMM=Math.max(0, s-2*diffD);
+    if(innerMM>0){
+      const innerPx=innerMM*scale;
+      const ix=cx-innerPx/2;
+      const iy=baseY-drawH/2-innerPx/2;
+      ctx.fillStyle='#fee2e2';
+      ctx.fillRect(ix, iy, innerPx, innerPx);
+    }
+
+    // ── Border ───────────────────────────────────────────
+    ctx.strokeStyle='#dc2626';
+    ctx.lineWidth=1;
+    ctx.strokeRect(x0+0.5, topY+0.5, drawW-1, drawH-1);
+
+    // ── Size label (top) ─────────────────────────────────
+    ctx.fillStyle='#111827';
+    ctx.font=`600 11px 'DM Sans',sans-serif`;
+    ctx.textAlign='center';
+    ctx.fillText(s+' mm', cx, topY-8);
+
+    // ── SA:V label (bottom) ──────────────────────────────
+    const ratio=(6*s*s)/(s*s*s);
+    ctx.fillStyle='#6b7280';
+    ctx.font=`10px 'DM Sans',sans-serif`;
+    ctx.fillText('SA:V = '+ratio.toFixed(1), cx, baseY+14);
+
+    // ── % diffused label ─────────────────────────────────
+    const inner2=Math.max(0,s-2*diffD);
+    const pct2=Math.round((1-(inner2>0?(inner2**3)/(s**3):0))*100);
+    ctx.fillStyle='#dc2626';
+    ctx.font=`bold 9px 'DM Sans',sans-serif`;
+    ctx.fillText(pct2+'% diffused', cx, baseY+27);
+  });
+
+  // ── Legend ───────────────────────────────────────────
+  const lx=padL+4, ly=12;
+  ctx.fillStyle='#f87171'; ctx.fillRect(lx,ly-8,10,10);
+  ctx.fillStyle='#374151'; ctx.font=`9px 'DM Sans',sans-serif`; ctx.textAlign='left';
+  ctx.fillText('Diffused (colour change)',lx+13,ly);
+  ctx.fillStyle='#fee2e2'; ctx.fillRect(lx+140,ly-8,10,10);
+  ctx.strokeStyle='#dc2626'; ctx.lineWidth=0.5; ctx.strokeRect(lx+140,ly-8,10,10);
+  ctx.fillStyle='#374151';
+  ctx.fillText('Undiffused core',lx+153,ly);
+}
+updateSAV();
+
+
+// ============================================================
+// T1: MEMBRANE TRANSPORT
+// ============================================================
+let transportType='osmosis';
+let memRaf=null, memT=0;
+function setTransport(type, el){
+  transportType=type;
+  document.querySelectorAll('#transportBtns .pill').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('transportInfo').textContent=transportInfo[type];
+  memT=0;
+  if(memRaf) cancelAnimationFrame(memRaf);
+  memRaf=null;
+  drawMembrane();
+}
+const transportInfo={
+  osmosis:'Osmosis: Water molecules move by osmosis through the phospholipid bilayer (or aquaporin channels) from a region of high water concentration (low solute) to low water concentration (high solute). No ATP required. Passive process.',
+  simple:'Simple diffusion: Small, nonpolar molecules (O₂, CO₂, N₂, lipid-soluble substances) pass directly through the phospholipid bilayer down their concentration gradient. No energy, no carrier protein required.',
+  facilitated:'Facilitated diffusion: Polar or charged molecules (e.g. glucose, ions) cannot cross the bilayer directly. They use specific protein channels or carrier proteins and move DOWN their concentration gradient. Passive — no ATP.',
+  active:'Active transport (protein-mediated): Moves substances AGAINST their concentration gradient (from low to high concentration). Requires ATP and a specific carrier/pump protein (e.g. Na⁺/K⁺ pump). Used for nutrient uptake.',
+  endo:'Endocytosis: Cell engulfs large particles or liquids by invaginating the membrane to form a vesicle. Types: phagocytosis (solids), pinocytosis (liquids), receptor-mediated endocytosis. Requires ATP.',
+  exo:'Exocytosis: Vesicles inside the cell fuse with the cell membrane and expel their contents outside. Used for secretion of hormones, digestive enzymes, and neurotransmitters. Requires ATP.'
+};
+function drawMembrane(){
+  const canvas=document.getElementById('membraneCanvas');
+  if(!canvas.offsetWidth){return;}
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth*2; canvas.height=440;
+  ctx.scale(2,2);
+  const W=canvas.width/2, H=canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  // Draw bilayer
+  const mY=H/2, thick=18;
+  // Outer leaflet
+  ctx.fillStyle='#fde68a'; ctx.fillRect(0,mY-thick*2,W,thick);
+  // Inner leaflet
+  ctx.fillStyle='#fde68a'; ctx.fillRect(0,mY+thick,W,thick);
+  // Phospholipid heads
+  for(let x=10;x<W;x+=16){
+    ctx.beginPath(); ctx.arc(x,mY-thick,5,0,Math.PI*2); ctx.fillStyle='#d97706'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x,mY+thick*2,5,0,Math.PI*2); ctx.fill();
+    // tails
+    ctx.strokeStyle='#78350f'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x,mY-thick+5); ctx.lineTo(x,mY-2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x,mY+thick*2-5); ctx.lineTo(x,mY+2); ctx.stroke();
+  }
+  // Cholesterol
+  ctx.fillStyle='#a78bfa'; ctx.fillRect(W*0.2-4,mY-thick*2+4,8,thick*3);
+  ctx.font='9px DM Sans,sans-serif'; ctx.fillStyle='#5b21b6'; ctx.textAlign='center';
+  ctx.fillText('Chol.',W*0.2,mY-thick*2-3);
+  // Glycoprotein
+  ctx.fillStyle='#6ee7b7'; ctx.fillRect(W*0.75-5,mY-thick*3,10,thick*2);
+  ctx.beginPath();
+  for(let i=0;i<5;i++){
+    ctx.arc(W*0.75+(i%2?3:-3),mY-thick*3-i*5,3,0,Math.PI*2);
+  }
+  ctx.fillStyle='#059669'; ctx.fill();
+  ctx.fillStyle='#065f46'; ctx.fillText('Glycoprotein',W*0.75,mY-thick*3-30);
+  // Labels
+  ctx.fillStyle='#374151'; ctx.font='10px DM Sans,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('Outside cell',5,12);
+  ctx.fillText('Inside cell',5,H-5);
+  // Molecules & transport animation based on type
+  const t=memT;
+  if(transportType==='osmosis'){
+    // Water molecules crossing
+    [[W*0.45,mY-40-t*0.5],[W*0.5,mY-30-t*0.5],[W*0.55,mY-45-t*0.5]].forEach(([x,y])=>{
+      ctx.beginPath(); ctx.arc(x,((y-mY)%(-H/2)+H/2+mY),6,0,Math.PI*2);
+      ctx.fillStyle='#93c5fd'; ctx.fill();
+      ctx.fillStyle='#1d4ed8'; ctx.font='7px sans-serif'; ctx.textAlign='center';
+      ctx.fillText('H₂O',x,((y-mY)%(-H/2)+H/2+mY)+2);
+    });
+    ctx.fillStyle='#6b7280'; ctx.font='9px DM Sans,sans-serif'; ctx.textAlign='center';
+    ctx.fillText('High → Low water concentration',W/2,H-5);
+  }
+  if(transportType==='simple'){
+    const py=mY-40-((t*0.8)%(H/2));
+    ctx.beginPath(); ctx.arc(W*0.5,py,7,0,Math.PI*2);
+    ctx.fillStyle='#fca5a5'; ctx.fill();
+    ctx.fillStyle='#991b1b'; ctx.font='7px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('O₂',W*0.5,py+2);
+  }
+  if(transportType==='facilitated'){
+    // Draw channel protein
+    ctx.fillStyle='#86efac'; ctx.fillRect(W*0.5-8,mY-thick*2,16,thick*4);
+    // Molecule in channel
+    const cy=mY-30-((t*0.6)%(H*0.4));
+    ctx.beginPath(); ctx.arc(W*0.5,cy,7,0,Math.PI*2);
+    ctx.fillStyle='#fef08a'; ctx.fill();
+    ctx.fillStyle='#713f12'; ctx.font='7px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('Glu',W*0.5,cy+2);
+    ctx.fillStyle='#166534'; ctx.font='9px sans-serif';
+    ctx.fillText('Channel protein',W*0.5,mY-thick*2-5);
+  }
+  if(transportType==='active'){
+    // pump
+    ctx.fillStyle='#c084fc'; ctx.fillRect(W*0.5-10,mY-thick*2,20,thick*4);
+    // molecule going UP
+    const ay=(mY+30-((t*0.5)%(H*0.4)));
+    ctx.beginPath(); ctx.arc(W*0.5,ay,7,0,Math.PI*2);
+    ctx.fillStyle='#fde68a'; ctx.fill();
+    ctx.fillStyle='#713f12'; ctx.font='7px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('Na⁺',W*0.5,ay+2);
+    ctx.fillStyle='#6b21a8'; ctx.font='9px sans-serif';
+    ctx.fillText('Pump (ATP required)',W*0.5,mY-thick*2-5);
+    // ATP label
+    if(Math.floor(t/20)%2===0){
+      ctx.fillStyle='#dc2626'; ctx.font='9px DM Sans,sans-serif'; ctx.textAlign='left';
+      ctx.fillText('⚡ ATP',W*0.55,mY+5);
+    }
+  }
+  if(transportType==='endo'){
+    const phase=(t%100)/100;
+    const indent=phase*20;
+    ctx.beginPath();
+    ctx.arc(W*0.5,mY-thick*2+indent,15+phase*5,0,Math.PI);
+    ctx.strokeStyle='#d97706'; ctx.lineWidth=2; ctx.stroke();
+    if(phase>0.5){
+      ctx.beginPath(); ctx.arc(W*0.5,mY-thick*2+indent+10,10,0,Math.PI*2);
+      ctx.strokeStyle='#d97706'; ctx.lineWidth=1.5; ctx.stroke();
+      ctx.fillStyle='#fde68a';ctx.fill();
+    }
+  }
+  if(transportType==='exo'){
+    const phase=(t%100)/100;
+    const approach=20-phase*25;
+    ctx.beginPath();
+    ctx.arc(W*0.5, mY-thick*2+approach, 12,0,Math.PI*2);
+    ctx.fillStyle='#a5f3fc'; ctx.fill();
+    ctx.strokeStyle='#0e7490'; ctx.lineWidth=1.5; ctx.stroke();
+    if(phase>0.7){
+      // Contents spill
+      for(let i=0;i<5;i++){
+        ctx.beginPath();
+        ctx.arc(W*0.5+(i-2)*8, mY-thick*2-20-(phase-0.7)*40,3,0,Math.PI*2);
+        ctx.fillStyle='#67e8f9'; ctx.fill();
+      }
+    }
+  }
+  memT++;
+  memRaf=requestAnimationFrame(drawMembrane);
+}
+setTransport('osmosis', document.querySelector('#transportBtns .pill'));
+document.getElementById('transportInfo').textContent=transportInfo['osmosis'];
+
+// ============================================================
+// T1: STEM CELL TREE
+// ============================================================
+(function buildStemTree(){
+  const c=[
+    {label:'Totipotent',color:'#d1fae5',border:'#059669',sub:'Zygote, 1–4 cell embryo. Can form any cell type + placenta.',x:0},
+    {label:'Pluripotent',color:'#dbeafe',border:'#3b82f6',sub:'Embryonic stem cells. Can form any body cell type but not placenta.',x:0},
+    {label:'Multipotent',color:'#fef9c3',border:'#ca8a04',sub:'e.g. Haematopoietic stem cells. Form related cell types only.',x:0},
+    {label:'Unipotent',color:'#fce7f3',border:'#db2777',sub:'e.g. Muscle stem cells. Produce only one cell type.',x:0}
+  ];
+  const div=document.getElementById('stemTree');
+  div.innerHTML='<table style="width:100%;border-collapse:collapse;">';
+  let html='<table style="width:100%;border-collapse:collapse;">';
+  c.forEach((n,i)=>{
+    const indent=i*16;
+    html+=`<tr><td style="padding:3px 0 3px ${indent}px;">
+      <div style="background:${n.color};border:1.5px solid ${n.border};border-radius:8px;padding:0.5rem 0.8rem;">
+        <strong style="font-size:0.83rem;">${n.label}</strong>
+        <div style="font-size:0.72rem;color:#555;margin-top:2px;">${n.sub}</div>
+      </div>
+    </td></tr>`;
+    if(i<3) html+=`<tr><td style="padding:0 0 0 ${indent+20}px;"><div style="width:1px;height:14px;background:#ccc;margin-left:20px;"></div></td></tr>`;
+  });
+  html+='</table>';
+  div.innerHTML=html;
+})();
+
+// ============================================================
+// T1: MAGNIFICATION CALCULATOR
+// ============================================================
+function calcMag(){
+  const eye=parseInt(document.getElementById('eyepiece').value);
+  const obj=parseInt(document.getElementById('objective').value);
+  const fovBase=parseFloat(document.getElementById('fovBase').value);
+  const total=eye*obj;
+  const fov=fovBase*10/obj;
+  document.getElementById('totalMag').textContent=total+'×';
+  document.getElementById('fovCalc').textContent=fov.toFixed(3)+' mm';
+}
+calcMag();
+
+// ============================================================
+// T2: ENZYME ACTIVITY
+// ============================================================
+let enzymeVar='temp';
+const enzymeVarConfig={
+  temp:{label:'Temperature (°C):',min:0,max:100,val:37,unit:'°C',
+    rateFn:v=>{if(v<0)return 0;if(v>80)return Math.max(0,1-(v-60)/20*2);const peak=37;return Math.exp(-Math.pow(v-peak,2)/200)*1.2;},
+    info:'Enzyme activity increases with temperature (more kinetic energy, more collisions) until the optimum (~37°C for human enzymes). Above this, the active site denatures. Rate drops to zero. Low temperatures slow enzymes but do not denature them.'},
+  ph:{label:'pH:',min:0,max:14,val:7,unit:'',
+    rateFn:v=>{const peaks={amylase:7,pepsin:2,trypsin:8};const p=peaks.amylase;return Math.exp(-Math.pow(v-p,2)/3);},
+    info:'Each enzyme has an optimal pH. Amylase works best at pH 7 (salivary), pepsin at pH 2 (stomach). Extremes of pH disrupt ionic bonds in active site, denaturing the enzyme.'},
+  sub:{label:'Substrate concentration (mM):',min:0,max:100,val:30,unit:'mM',
+    rateFn:v=>{const km=20;return v/(v+km);},
+    info:'As substrate concentration increases, reaction rate increases (more enzyme-substrate collisions) until all enzyme active sites are saturated (Vmax). Further increase has no effect — a plateau is reached.'},
+  inhib:{label:'Inhibitor concentration:',min:0,max:10,val:0,unit:'×',
+    rateFn:v=>{return Math.max(0,1-v*0.08);},
+    info:'Competitive inhibitors block the active site (can be overcome by increasing substrate). Non-competitive inhibitors bind elsewhere, changing enzyme shape, reducing activity regardless of substrate concentration.'}
+};
+function setEnzymeVar(v, el){
+  enzymeVar=v;
+  document.querySelectorAll('#enzymeVarBtns .pill').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const cfg=enzymeVarConfig[v];
+  document.getElementById('enzymeCtrlLabel').textContent=cfg.label;
+  const sl=document.getElementById('enzymeSlider');
+  sl.min=cfg.min; sl.max=cfg.max; sl.value=cfg.val;
+  updateEnzymeGraph();
+}
+function updateEnzymeGraph(){
+  const cfg=enzymeVarConfig[enzymeVar];
+  const sl=document.getElementById('enzymeSlider');
+  document.getElementById('enzymeSliderVal').textContent=sl.value+cfg.unit;
+  const canvas=document.getElementById('enzymeCanvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth*2; canvas.height=400;
+  ctx.scale(2,2);
+  const W=canvas.width/2,H=canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const pad={l:40,r:20,t:15,b:30};
+  const gW=W-pad.l-pad.r, gH=H-pad.t-pad.b;
+  // Axes
+  ctx.strokeStyle='#d1d5db'; ctx.lineWidth=0.5;
+  ctx.beginPath(); ctx.moveTo(pad.l,pad.t); ctx.lineTo(pad.l,pad.t+gH); ctx.lineTo(pad.l+gW,pad.t+gH); ctx.stroke();
+  ctx.fillStyle='#6b7280'; ctx.font='9px DM Sans,sans-serif'; ctx.textAlign='center';
+  ctx.fillText(cfg.label.replace(':',''), pad.l+gW/2, H-2);
+  ctx.save(); ctx.translate(12,pad.t+gH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('Reaction rate (relative)',0,0); ctx.restore();
+  // Grid
+  for(let i=0;i<=4;i++){
+    const y=pad.t+gH-gH*i/4;
+    ctx.strokeStyle='#f3f4f6'; ctx.lineWidth=0.5;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+gW,y); ctx.stroke();
+    ctx.fillStyle='#9ca3af'; ctx.font='8px sans-serif'; ctx.textAlign='right';
+    ctx.fillText((i*25)+'%',pad.l-3,y+3);
+  }
+  // Curve
+  const nPoints=200;
+  ctx.beginPath();
+  for(let i=0;i<=nPoints;i++){
+    const x=cfg.min+(cfg.max-cfg.min)*i/nPoints;
+    const rate=Math.max(0,Math.min(1,cfg.rateFn(x)));
+    const cx=pad.l+gW*i/nPoints;
+    const cy=pad.t+gH*(1-rate);
+    i===0?ctx.moveTo(cx,cy):ctx.lineTo(cx,cy);
+  }
+  ctx.strokeStyle='#2d6a4f'; ctx.lineWidth=2; ctx.stroke();
+  // Current value marker
+  const curX=parseFloat(sl.value);
+  const curRate=Math.max(0,Math.min(1,cfg.rateFn(curX)));
+  const mx=pad.l+gW*(curX-cfg.min)/(cfg.max-cfg.min);
+  const my=pad.t+gH*(1-curRate);
+  ctx.beginPath(); ctx.arc(mx,my,5,0,Math.PI*2);
+  ctx.fillStyle='#e76f51'; ctx.fill();
+  ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.stroke();
+  // Label
+  ctx.fillStyle='#374151'; ctx.font='9px DM Sans,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('Rate: '+(curRate*100).toFixed(0)+'%', mx+7, my);
+  document.getElementById('enzymeInfo').textContent=cfg.info;
+}
+setEnzymeVar('temp', document.querySelector('#enzymeVarBtns .pill'));
+
+// ============================================================
+// T2: NEPHRON
+// ============================================================
+const nephronData={
+  glom:{name:'Glomerulus',desc:'A knot of capillaries with high hydrostatic pressure. Forces water, glucose, amino acids, urea, ions (small molecules) out of blood into Bowman\'s capsule by ultrafiltration. Large molecules (proteins, blood cells) remain in blood.'},
+  bowman:{name:'Bowman\'s Capsule',desc:'Cup-shaped structure surrounding the glomerulus. Collects the filtrate produced by glomerular filtration. The filtrate contains water, glucose, amino acids, urea, ions — essentially everything except large proteins and cells.'},
+  prox:{name:'Proximal Convoluted Tubule',desc:'Most reabsorption occurs here: ~70% of water, ALL glucose and amino acids (active transport + co-transport), Na⁺, Cl⁻, K⁺. Highly folded with many mitochondria for active transport. Microvilli increase surface area.'},
+  loop:{name:'Loop of Henle',desc:'Creates a concentration gradient in medulla. Descending limb: permeable to water (water leaves → filtrate becomes concentrated). Ascending limb: impermeable to water, actively transports Na⁺ and Cl⁻ out → medulla becomes hypertonic. Essential for producing concentrated urine.'},
+  dist:{name:'Distal Convoluted Tubule',desc:'Fine-tuning of filtrate composition. Reabsorbs Na⁺ under aldosterone control. Secretes K⁺ and H⁺ (adjusts blood pH). Responds to ADH for additional water reabsorption.'},
+  collect:{name:'Collecting Duct',desc:'Final concentration of urine. ADH (antidiuretic hormone) increases water permeability → more water reabsorbed → concentrated urine. Without ADH: duct impermeable → dilute urine. Passes through hypertonic medulla (created by Loop of Henle).'}
+};
+function showNephron(key){
+  const d=nephronData[key];
+  document.getElementById('nephronInfo').innerHTML=`<strong>${d.name}</strong><br><br>${d.desc}`;
+}
+
+// ============================================================
+// T2: ENZYME MODEL ANIMATION
+// ============================================================
+let enzymeModel='lk', emT=0, emRaf=null;
+const enzymeModelData={
+  lk:'Lock & Key model: The active site is a rigid, fixed shape. Only a perfectly complementary substrate can bind — like a key fitting a lock. Simpler model, historically proposed by Emil Fischer (1894). Does not explain all enzyme behaviour.',
+  if:'Induced Fit model: The active site is flexible. When a substrate approaches, the active site adjusts its shape slightly to better fit the substrate (like a hand fitting into a glove). Proposed by Daniel Koshland (1958). More accurate model, explains enzyme specificity and flexibility.'
+};
+function setEnzymeModel(m){
+  enzymeModel=m;
+  document.getElementById('lkBtn').classList.toggle('active',m==='lk');
+  document.getElementById('ifBtn').classList.toggle('active',m==='if');
+  document.getElementById('enzymeModelInfo').textContent=enzymeModelData[m];
+  emT=0;
+  if(emRaf) cancelAnimationFrame(emRaf);
+  emRaf=null;
+  animEnzymeModel();
+}
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+function animEnzymeModel(){
+  const canvas=document.getElementById('enzymeModelCanvas');
+  if(!canvas.offsetWidth){emRaf=requestAnimationFrame(animEnzymeModel);return;}
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth*2; canvas.height=320;
+  ctx.scale(2,2);
+  const W=canvas.width/2,H=canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const phase=(emT%120)/120;
+  // Enzyme body
+  ctx.fillStyle='#bfdbfe';
+  rrect(ctx,W/2-50,H/2-25,100,50,10); ctx.fill();
+  ctx.strokeStyle='#3b82f6'; ctx.lineWidth=1; ctx.stroke();
+  // Active site shape
+  const siteW=enzymeModel==='if'?30+phase*5:30;
+  const siteD=enzymeModel==='if'?18+phase*3:18;
+  ctx.fillStyle='#fff';
+  rrect(ctx,W/2-siteW/2,H/2-siteD,siteW,siteD,4); ctx.fill();
+  ctx.strokeStyle='#3b82f6'; ctx.lineWidth=0.8; ctx.stroke();
+  // Substrate (approaching)
+  const subY=H/2-50-Math.max(0,(1-phase)*50);
+  ctx.fillStyle='#fde68a';
+  rrect(ctx,W/2-12,subY-15,24,15,4); ctx.fill();
+  ctx.fillStyle='#92400e'; ctx.font='8px DM Sans,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Substrate',W/2,subY-4);
+  ctx.fillStyle='#374151'; ctx.font='9px DM Sans,sans-serif';
+  ctx.fillText(enzymeModel==='lk'?'Lock & Key — rigid active site':'Induced Fit — flexible active site',W/2,H-5);
+  emT++;
+  emRaf=requestAnimationFrame(animEnzymeModel);
+}
+setEnzymeModel('lk');
+document.getElementById('enzymeModelInfo').textContent=enzymeModelData['lk'];
+
+// ============================================================
+// T3: RESPIRATION STEPS
+// ============================================================
+const respStepData=[null,
+  {title:'Step 1: Glycolysis (Cytoplasm)',content:'Glucose (6C) is broken down into 2× pyruvate (3C).<br><br><strong>Location:</strong> Cytoplasm<br><strong>Net inputs:</strong> Glucose, 2 ATP (investment)<br><strong>Net outputs:</strong> 2 pyruvate, 4 ATP (net gain = 2 ATP), 2 NADH<br><br>Does NOT require oxygen → occurs in anaerobic conditions too. Pyruvate then moves to mitochondria (aerobic) or is converted to lactate/ethanol (anaerobic).'},
+  {title:'Step 2: Krebs Cycle (Mitochondrial matrix)',content:'Pyruvate (3C) → Acetyl-CoA (2C) → enters cycle.<br><br><strong>Location:</strong> Mitochondrial matrix<br><strong>Per glucose:</strong> 2 turns of cycle<br><strong>Outputs per turn:</strong> 3 CO₂, 3 NADH, 1 FADH₂, 1 ATP (GTP)<br><br>Total: 6 CO₂ released (explains the 6CO₂ in the overall equation). High-energy electron carriers (NADH, FADH₂) carry electrons to ETC.'},
+  {title:'Step 3: Electron Transport Chain (Inner mitochondrial membrane)',content:'NADH and FADH₂ donate electrons to the ETC.<br><br><strong>Location:</strong> Inner mitochondrial membrane (cristae)<br><strong>Process:</strong> Electrons pass through protein complexes → H⁺ pumped across membrane → chemiosmosis → ATP synthase generates ATP<br><strong>Final electron acceptor:</strong> O₂ → combines with H⁺ → H₂O<br><strong>Output:</strong> ~32–34 ATP + water<br><br>This is why oxygen is essential for aerobic respiration.'},
+  {title:'Overall Reaction Summary',content:'<strong>C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 36–38 ATP</strong><br><br><table style="width:100%;font-size:0.8rem;border-collapse:collapse;"><tr style="background:#f3f4f6;"><th style="padding:4px;text-align:left">Stage</th><th>Location</th><th>ATP yield</th></tr><tr><td style="padding:4px;">Glycolysis</td><td>Cytoplasm</td><td>2</td></tr><tr style="background:#f9fafb;"><td style="padding:4px;">Krebs cycle</td><td>Mitochondrial matrix</td><td>2</td></tr><tr><td style="padding:4px;">ETC</td><td>Inner mito. membrane</td><td>32–34</td></tr><tr style="background:#f9fafb;font-weight:600;"><td style="padding:4px;">Total</td><td></td><td>~36–38</td></tr></table><br><strong>Aerobic vs Anaerobic:</strong> Aerobic = 36–38 ATP, Anaerobic = 2 ATP (glycolysis only). Products: lactate (animals), ethanol + CO₂ (yeast).'}
+];
+function showRespStep(n){
+  for(let i=1;i<=4;i++) document.getElementById('rStep'+i).classList.toggle('active',i===n);
+  const d=respStepData[n];
+  document.getElementById('respStepInfo').innerHTML='<strong>'+d.title+'</strong><br><br>'+d.content;
+}
+showRespStep(1);
+
+// ============================================================
+// T3: TRANSPIRATION
+// ============================================================
+let transpHistory=[];
+function updateTranspiration(){
+  const light=parseInt(document.getElementById('lightSlider').value);
+  const temp=parseInt(document.getElementById('tempSlider').value);
+  const wind=parseInt(document.getElementById('windSlider').value);
+  const hum=parseInt(document.getElementById('humSlider').value);
+  document.getElementById('lightVal').textContent=light;
+  document.getElementById('tempVal').textContent=temp;
+  document.getElementById('windVal').textContent=wind;
+  document.getElementById('humVal').textContent=hum;
+  // Rate formula
+  const rate=((light/100)*0.4 + (temp/45)*0.3 + (wind/30)*0.2 + (1-hum/100)*0.1)*100;
+  const stoOpen=Math.min(100,light*0.8+(temp>10?20:0));
+  document.getElementById('transpRate').textContent=rate.toFixed(1)+'%';
+  document.getElementById('stoOpen').textContent=stoOpen.toFixed(0)+'%';
+  transpHistory.push(rate);
+  if(transpHistory.length>80) transpHistory.shift();
+  drawTransp();
+}
+function drawTransp(){
+  const canvas=document.getElementById('transpCanvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth*2; canvas.height=360;
+  ctx.scale(2,2);
+  const W=canvas.width/2,H=canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const pad={l:40,r:10,t:10,b:25};
+  const gW=W-pad.l-pad.r,gH=H-pad.t-pad.b;
+  ctx.strokeStyle='#e5e7eb'; ctx.lineWidth=0.5;
+  for(let i=0;i<=4;i++){
+    const y=pad.t+gH*i/4;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+gW,y); ctx.stroke();
+    ctx.fillStyle='#9ca3af'; ctx.font='8px sans-serif'; ctx.textAlign='right';
+    ctx.fillText(100-i*25,pad.l-3,y+3);
+  }
+  if(transpHistory.length>1){
+    ctx.beginPath();
+    transpHistory.forEach((r,i)=>{
+      const x=pad.l+gW*i/(80-1);
+      const y=pad.t+gH*(1-r/100);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.strokeStyle='#2d6a4f'; ctx.lineWidth=2; ctx.stroke();
+  }
+  ctx.fillStyle='#374151'; ctx.font='9px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Time →',pad.l+gW/2,H-2);
+  ctx.fillStyle='#6b7280'; ctx.font='9px sans-serif'; ctx.textAlign='right';
+  ctx.save(); ctx.translate(12,pad.t+gH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('Transpiration rate (%)',0,0); ctx.restore();
+}
+updateTranspiration();
+
+// ============================================================
+// T3: PHOTOSYNTHESIS GRAPH
+// ============================================================
+function updatePSGraph(){
+  const light=parseInt(document.getElementById('psLightSlider').value);
+  document.getElementById('psLightVal').textContent=light;
+  const canvas=document.getElementById('psCanvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth*2; canvas.height=360;
+  ctx.scale(2,2);
+  const W=canvas.width/2,H=canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const pad={l:50,r:15,t:15,b:30};
+  const gW=W-pad.l-pad.r,gH=H-pad.t-pad.b;
+  // Zero line
+  const zeroY=pad.t+gH*0.4;
+  ctx.strokeStyle='#9ca3af'; ctx.lineWidth=0.5; ctx.setLineDash([3,3]);
+  ctx.beginPath(); ctx.moveTo(pad.l,zeroY); ctx.lineTo(pad.l+gW,zeroY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#6b7280'; ctx.font='8px sans-serif'; ctx.textAlign='right';
+  ctx.fillText('Net=0',pad.l-3,zeroY+3);
+  // Photosynthesis curve (hyperbolic)
+  ctx.beginPath();
+  for(let i=0;i<=100;i++){
+    const x=i;
+    const ps=Math.min(1,x/40)*0.8;
+    const resp=0.12;
+    const net=ps-resp;
+    const cx=pad.l+gW*i/100;
+    const cy=zeroY-gH*0.5*net;
+    i===0?ctx.moveTo(cx,cy):ctx.lineTo(cx,cy);
+  }
+  ctx.strokeStyle='#16a34a'; ctx.lineWidth=2; ctx.stroke();
+  // Respiration baseline
+  ctx.beginPath();
+  ctx.moveTo(pad.l,zeroY+gH*0.5*0.12);
+  ctx.lineTo(pad.l+gW,zeroY+gH*0.5*0.12);
+  ctx.strokeStyle='#ef4444'; ctx.lineWidth=1.5; ctx.setLineDash([3,2]); ctx.stroke();
+  ctx.setLineDash([]);
+  // Current light marker
+  const cpX=pad.l+gW*light/100;
+  const ps=Math.min(1,light/40)*0.8;
+  const net=ps-0.12;
+  const cpY=zeroY-gH*0.5*net;
+  ctx.beginPath(); ctx.arc(cpX,cpY,5,0,Math.PI*2);
+  ctx.fillStyle='#e76f51'; ctx.fill();
+  // Labels
+  ctx.fillStyle='#16a34a'; ctx.font='9px DM Sans,sans-serif'; ctx.textAlign='right';
+  ctx.fillText('Net photosynthesis',pad.l+gW,pad.t+8);
+  ctx.fillStyle='#ef4444'; ctx.textAlign='right';
+  ctx.fillText('Respiration (constant)',pad.l+gW,zeroY+gH*0.5*0.12+14);
+  ctx.fillStyle='#374151'; ctx.textAlign='center'; ctx.font='9px sans-serif';
+  ctx.fillText('Light intensity →',pad.l+gW/2,H-3);
+  // Compensation point
+  const cp_x=pad.l+gW*(0.12/0.8)*40/100;
+  ctx.strokeStyle='#9ca3af'; ctx.lineWidth=0.5; ctx.setLineDash([2,2]);
+  ctx.beginPath(); ctx.moveTo(cp_x,pad.t); ctx.lineTo(cp_x,zeroY+10); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#9ca3af'; ctx.font='8px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Compensation point',cp_x,pad.t+8);
+  const info=net>0?`At light=${light}, net CO₂ uptake (photosynthesis > respiration). Plant gains carbon.`:
+    net===0?'At compensation point: photosynthesis = respiration. No net gas exchange.':
+    `At light=${light}, photosynthesis < respiration. Net CO₂ release — plant consumes stored carbon.`;
+  document.getElementById('psInfo').textContent=info;
+}
+updatePSGraph();
+
+// ============================================================
+// U2T1: THERMOREGULATION
+// ============================================================
+let thermoHistory=[];
+function updateThermoSim(){
+  const env=parseInt(document.getElementById('envTempSlider').value);
+  document.getElementById('envTempVal').textContent=env+'°C';
+  const diff=env-37;
+  let coreT=37+diff*0.08;
+  coreT=Math.max(34,Math.min(42,coreT));
+  document.getElementById('coreTemp').textContent=coreT.toFixed(1);
+  let resp='', info='';
+  if(env<25){resp='Vasoconstriction, Shivering';info='Cold environment detected by thermoreceptors → hypothalamus activates vasoconstriction (reduces heat loss from skin) and shivering (muscle contraction generates heat). Piloerection traps air. ADH released.';}
+  else if(env<33){resp='Mild adjustment';info='Near-thermoneutral zone. Minor adjustments to blood flow maintain core temperature around 37°C.';}
+  else if(env<37){resp='Normal homeostasis';info='Core temperature at set point (~37°C). Hypothalamus in maintenance mode. Slight vasodilation maintains balance.';}
+  else if(env<42){resp='Vasodilation, Sweating';info='Hot environment → hypothalamus activates vasodilation (increases blood flow to skin, radiates heat) and sweating (evaporative cooling). Heart rate increases. ADH secretion reduced.';}
+  else{resp='Hyperthermia risk';info='Critical: environment exceeds ability to cool. Core temperature may rise dangerously. Risk of heat stroke. Medical emergency above 40°C core temp.';}
+  document.getElementById('thermoResponse').textContent=resp;
+  document.getElementById('thermoInfo').textContent=info;
+  thermoHistory.push({env,core:coreT});
+  if(thermoHistory.length>80) thermoHistory.shift();
+  drawThermoCanvas();
+}
+function drawThermoCanvas(){
+  const canvas=document.getElementById('thermoCanvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth*2; canvas.height=360;
+  ctx.scale(2,2);
+  const W=canvas.width/2,H=canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const pad={l:50,r:10,t:10,b:25};
+  const gW=W-pad.l-pad.r,gH=H-pad.t-pad.b;
+  const minT=34,maxT=43;
+  // Grid
+  [34,36,37,38,40,42].forEach(t=>{
+    const y=pad.t+gH*(maxT-t)/(maxT-minT);
+    ctx.strokeStyle=t===37?'#fca5a5':'#f3f4f6'; ctx.lineWidth=t===37?1:0.5;
+    ctx.setLineDash(t===37?[3,2]:[]);
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+gW,y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle=t===37?'#ef4444':'#9ca3af'; ctx.font='8px sans-serif'; ctx.textAlign='right';
+    ctx.fillText(t+'°C',pad.l-3,y+3);
+  });
+  if(thermoHistory.length>1){
+    ctx.beginPath();
+    thermoHistory.forEach((d,i)=>{
+      const x=pad.l+gW*i/(80-1);
+      const y=pad.t+gH*(maxT-d.core)/(maxT-minT);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.strokeStyle='#5a189a'; ctx.lineWidth=2; ctx.stroke();
+  }
+  ctx.fillStyle='#5a189a'; ctx.font='9px DM Sans,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('Core body temperature (°C)',pad.l+3,pad.t+12);
+  ctx.fillStyle='#ef4444'; ctx.font='8px sans-serif';
+  ctx.fillText('Set point 37°C',pad.l+3,pad.t+gH*(maxT-37)/(maxT-minT)-4);
+}
+updateThermoSim();
+
+// ============================================================
+// U2T1: ADH / OSMOREGULATION
+// ============================================================
+function updateOsmo(){
+  const osmo=parseInt(document.getElementById('osmoSlider').value);
+  document.getElementById('osmoVal').textContent=osmo+' mOsm/L';
+  const normal=290;
+  const diff=osmo-normal;
+  const adhLevel=Math.max(0,Math.min(100,50+diff*2));
+  const urineConc=Math.max(50,Math.min(1200,300+diff*18));
+  document.getElementById('adhLevel').textContent=adhLevel.toFixed(0)+'%';
+  document.getElementById('urineConc').textContent=urineConc.toFixed(0)+' mOsm/L';
+  let html='';
+  if(osmo<285){
+    html=`<strong>Low blood osmolarity (${osmo} mOsm/L) — Overhydrated</strong><br>Stimulus: ↓ osmolarity detected by osmoreceptors in hypothalamus.<br>Response: ↓ ADH secretion from posterior pituitary → collecting duct less permeable to water → more water excreted → dilute urine → osmolarity returns to normal.`;
+  } else if(osmo<=295){
+    html=`<strong>Normal blood osmolarity (~290 mOsm/L)</strong><br>Osmoreceptors in hypothalamus sense normal levels. Moderate ADH release maintains water balance. Urine is moderately concentrated. Homeostasis maintained.`;
+  } else {
+    html=`<strong>High blood osmolarity (${osmo} mOsm/L) — Dehydrated</strong><br>Stimulus: ↑ osmolarity (e.g. sweating, insufficient fluid intake) → osmoreceptors in hypothalamus detect change.<br>Response: ↑ ADH secretion from posterior pituitary → collecting duct more permeable to water (aquaporins inserted) → more water reabsorbed → concentrated urine → osmolarity decreases → homeostasis restored.`;
+  }
+  document.getElementById('osmoFeedback').innerHTML=html;
+}
+updateOsmo();
+
+// ============================================================
+// U2T1: ACTION POTENTIAL
+// ============================================================
+let apData=[], apT=0, apAnimating=false, apRaf=null;
+function fireActionPotential(){
+  if(apRaf) cancelAnimationFrame(apRaf);
+  apData=[];
+  apAnimating=true;
+  apT=0;
+  animAP();
+}
+function animAP(){
+  if(apT>160){apAnimating=false;apRaf=null;return;}
+  const canvas=document.getElementById('apCanvas');
+  if(!canvas.offsetWidth){apRaf=requestAnimationFrame(animAP);return;}
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth*2; canvas.height=360;
+  ctx.scale(2,2);
+  const W=canvas.width/2,H=canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  // Generate AP curve
+  function apVoltage(t){
+    if(t<20) return -70;
+    if(t<30) return -70+(t-20)*(120/10);
+    if(t<35) return 50;
+    if(t<50) return 50-(t-35)*(90/15);
+    if(t<60) return -70-(t-50)*(10/10);
+    if(t<80) return -80+(t-60)*(10/20);
+    return -70;
+  }
+  const pad={l:55,r:15,t:15,b:30};
+  const gW=W-pad.l-pad.r,gH=H-pad.t-pad.b;
+  const tmax=160,vmin=-100,vmax=70;
+  // Grid
+  [-70,-40,0,40].forEach(v=>{
+    const y=pad.t+gH*(vmax-v)/(vmax-vmin);
+    ctx.strokeStyle=v===0?'#d1d5db':'#f3f4f6'; ctx.lineWidth=0.5;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+gW,y); ctx.stroke();
+    ctx.fillStyle='#9ca3af'; ctx.font='8px sans-serif'; ctx.textAlign='right';
+    ctx.fillText(v+'mV',pad.l-3,y+3);
+  });
+  // Curve up to apT
+  ctx.beginPath();
+  for(let t=0;t<=Math.min(apT,tmax);t++){
+    const v=apVoltage(t);
+    const x=pad.l+gW*t/tmax;
+    const y=pad.t+gH*(vmax-v)/(vmax-vmin);
+    t===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle='#5a189a'; ctx.lineWidth=2; ctx.stroke();
+  // Labels
+  const phases=[
+    {t:25,label:'Depolarisation\n(Na⁺ in)',y:pad.t+10},
+    {t:45,label:'Repolarisation\n(K⁺ out)',y:pad.t+gH*0.4},
+    {t:65,label:'Refractory',y:H-8}
+  ];
+  phases.forEach(p=>{
+    if(apT>p.t*0.8){
+      const x=pad.l+gW*p.t/tmax;
+      ctx.fillStyle='#6b7280'; ctx.font='8px DM Sans,sans-serif'; ctx.textAlign='center';
+      ctx.fillText(p.label.split('\n')[0],x,p.y);
+      ctx.fillText(p.label.split('\n')[1]||'',x,p.y+10);
+    }
+  });
+  ctx.fillStyle='#374151'; ctx.font='9px DM Sans,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Time (ms) →',pad.l+gW/2,H-3);
+  apT+=2;
+  apRaf=requestAnimationFrame(animAP);
+}
+// Draw resting state placeholder
+(function(){
+  const canvas=document.getElementById('apCanvas');
+  // Will be drawn properly when user clicks
+  setTimeout(()=>{
+    if(!canvas.offsetWidth) return;
+    const ctx=canvas.getContext('2d');
+    canvas.width=canvas.offsetWidth*2; canvas.height=360;
+    ctx.scale(2,2);
+    const W=canvas.width/2,H=canvas.height/2;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#9ca3af'; ctx.font='12px DM Sans,sans-serif'; ctx.textAlign='center';
+    ctx.fillText('Click "Fire stimulus ▶" to see the action potential',W/2,H/2);
+  },300);
+})();
+
+// ============================================================
+// U2T1: STOMATA COMPARISON
+// ============================================================
+(function buildStomata(){
+  const plants=[
+    {name:'Xerophyte\n(e.g. cactus)',env:'Arid / desert',upper:0,lower:8,sunken:true,color:'#fde68a',
+     notes:'Very few stomata, confined to lower surface or sunken into crypts. Thick waxy cuticle. Reduce water loss in dry environments.'},
+    {name:'Mesophyte\n(e.g. sunflower)',env:'Temperate',upper:4,lower:14,sunken:false,color:'#bbf7d0',
+     notes:'Most stomata on lower surface (abaxial), fewer on upper (adaxial). Typical distribution for most terrestrial plants.'},
+    {name:'Hydrophyte\n(e.g. water lily)',env:'Aquatic',upper:16,lower:0,sunken:false,color:'#bae6fd',
+     notes:'Stomata only on upper surface (water cannot evaporate from lower surface which is submerged). No stomata needed below.'}
+  ];
+  const cont=document.getElementById('stomataCompare');
+  cont.innerHTML=plants.map(p=>`
+    <div class="stomata-cell">
+      <h5>${p.name.replace('\n','<br>')}</h5>
+      <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.5rem;">${p.env}</div>
+      <svg viewBox="0 0 80 60" style="width:80%;height:60px;">
+        <rect x="5" y="5" width="70" height="50" rx="3" fill="${p.color}" stroke="#aaa" stroke-width="0.5"/>
+        <text x="40" y="18" text-anchor="middle" style="font-size:6px;fill:#555">Upper surface</text>
+        ${Array.from({length:p.upper},(_,i)=>`<ellipse cx="${12+i*8}" cy="25" rx="2.5" ry="1.5" fill="#2d6a4f"/>`).join('')}
+        <line x1="5" y1="33" x2="75" y2="33" stroke="#888" stroke-width="0.3" stroke-dasharray="2 2"/>
+        <text x="40" y="45" text-anchor="middle" style="font-size:6px;fill:#555">Lower surface</text>
+        ${Array.from({length:p.lower},(_,i)=>`<ellipse cx="${10+i*6}" cy="50" rx="2.5" ry="1.5" fill="#2d6a4f"/>`).join('')}
+      </svg>
+      <div style="font-size:0.68rem;color:var(--muted);margin-top:0.4rem;">${p.notes}</div>
+    </div>
+  `).join('');
+})();
+
+// ============================================================
+// U2T2: SIR MODEL
+// ============================================================
+function runSIR(beta,gamma,vaccPct){
+  const N=1000;
+  const immune0=Math.round(N*vaccPct/100);
+  let S=N-1-immune0, I=1, R=immune0;
+  const history={S:[S],I:[I],R:[R]};
+  for(let d=0;d<180;d++){
+    const dI=beta*S*I/N;
+    const dR=gamma*I;
+    S=Math.max(0,S-dI);
+    I=Math.max(0,I+dI-dR);
+    R=Math.min(N,R+dR);
+    history.S.push(S);
+    history.I.push(I);
+    history.R.push(R);
+  }
+  return history;
+}
+function updateSIR(){
+  const beta=parseFloat(document.getElementById('betaSlider').value);
+  const gamma=parseFloat(document.getElementById('gammaSlider').value);
+  const vacc=parseInt(document.getElementById('vaccSlider').value);
+  document.getElementById('betaVal').textContent=beta.toFixed(2);
+  document.getElementById('gammaVal').textContent=gamma.toFixed(2);
+  document.getElementById('vaccVal').textContent=vacc+'%';
+  const hist=runSIR(beta,gamma,vacc);
+  const N=1000;
+  const r0=(beta/gamma).toFixed(2);
+  const peakI=(Math.max(...hist.I)/N*100).toFixed(1);
+  const totalInf=((N-hist.S[hist.S.length-1])/N*100).toFixed(1);
+  document.getElementById('r0Val').textContent=r0;
+  document.getElementById('peakInf').textContent=peakI+'%';
+  document.getElementById('totalInf').textContent=totalInf+'%';
+  const canvas=document.getElementById('sirCanvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth*2; canvas.height=440;
+  ctx.scale(2,2);
+  const W=canvas.width/2,H=canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const pad={l:45,r:10,t:10,b:30};
+  const gW=W-pad.l-pad.r,gH=H-pad.t-pad.b;
+  const nDays=hist.S.length;
+  function drawLine(data,color){
+    ctx.beginPath();
+    data.forEach((v,i)=>{
+      const x=pad.l+gW*i/(nDays-1);
+      const y=pad.t+gH*(1-v/N);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.strokeStyle=color; ctx.lineWidth=2; ctx.stroke();
+  }
+  for(let i=0;i<=4;i++){
+    const y=pad.t+gH*i/4;
+    ctx.strokeStyle='#f3f4f6'; ctx.lineWidth=0.5;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+gW,y); ctx.stroke();
+    ctx.fillStyle='#9ca3af'; ctx.font='8px sans-serif'; ctx.textAlign='right';
+    ctx.fillText(((4-i)*25)+'%',pad.l-3,y+3);
+  }
+  drawLine(hist.S,'#3b82f6');
+  drawLine(hist.I,'#ef4444');
+  drawLine(hist.R,'#22c55e');
+  ctx.fillStyle='#374151'; ctx.font='9px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Days →',pad.l+gW/2,H-3);
+}
+updateSIR();
+
+// ============================================================
+// U2T2: ZONE OF INHIBITION
+// ============================================================
+const agentData={
+  amox:{baseZone:22,color:'#60a5fa',info:'Amoxicillin: broad-spectrum penicillin antibiotic. Inhibits bacterial cell wall synthesis. Effective against many gram-positive bacteria. Zone of inhibition indicates susceptibility.'},
+  cipro:{baseZone:30,color:'#a78bfa',info:'Ciprofloxacin: fluoroquinolone antibiotic. Inhibits DNA gyrase (topoisomerase II). Very broad spectrum. Large inhibition zones indicate high efficacy. Resistance is a growing concern.'},
+  tetrac:{baseZone:18,color:'#fbbf24',info:'Tetracycline: bacteriostatic antibiotic. Inhibits protein synthesis (30S ribosomal subunit). Moderate spectrum. Some bacteria have developed resistance mechanisms (efflux pumps).'},
+  tea:{baseZone:12,color:'#4ade80',info:'Tea tree oil (Melaleuca alternifolia): Traditional Aboriginal bush medicine. Contains terpinen-4-ol which disrupts bacterial cell membrane. Effective against some gram-positive bacteria. Part of First Nations medicinal knowledge.'},
+  eucalyptus:{baseZone:10,color:'#34d399',info:'Eucalyptus extract: Used in traditional Aboriginal medicine for thousands of years. Contains cineole (1,8-cineole) which has antimicrobial and anti-inflammatory properties. Research continues into its mechanisms.'}
+};
+function updateZOI(){
+  const agent=document.getElementById('agentSelect').value;
+  const conc=parseInt(document.getElementById('concSlider').value);
+  document.getElementById('concVal').textContent=conc+'×';
+  const d=agentData[agent];
+  const zone=d.baseZone*Math.sqrt(conc)/Math.sqrt(5);
+  document.getElementById('zoiInfo').textContent=`Zone of inhibition: ${zone.toFixed(1)} mm. ${d.info}`;
+  const canvas=document.getElementById('zoiCanvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth*2; canvas.height=440;
+  ctx.scale(2,2);
+  const W=canvas.width/2,H=canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  // Petri dish
+  ctx.beginPath(); ctx.arc(W/2,H/2,H/2-5,0,Math.PI*2);
+  ctx.fillStyle='#f0fdf4'; ctx.fill();
+  ctx.strokeStyle='#86efac'; ctx.lineWidth=2; ctx.stroke();
+  // Bacteria lawn
+  for(let i=0;i<200;i++){
+    const angle=Math.random()*Math.PI*2;
+    const r=Math.random()*(H/2-8);
+    const bx=W/2+r*Math.cos(angle);
+    const by=H/2+r*Math.sin(angle);
+    const dist=Math.sqrt((bx-W/2)**2+(by-H/2)**2);
+    const zoneR=zone*2.5;
+    if(dist>zoneR+4){
+      ctx.beginPath(); ctx.arc(bx,by,1.5,0,Math.PI*2);
+      ctx.fillStyle='#4ade80'; ctx.fill();
+    }
+  }
+  // Zone of inhibition (clear)
+  ctx.beginPath(); ctx.arc(W/2,H/2,zone*2.5,0,Math.PI*2);
+  ctx.fillStyle='#f0fdf4'; ctx.fill();
+  ctx.strokeStyle=d.color; ctx.lineWidth=1; ctx.setLineDash([3,2]); ctx.stroke();
+  ctx.setLineDash([]);
+  // Disk
+  ctx.beginPath(); ctx.arc(W/2,H/2,10,0,Math.PI*2);
+  ctx.fillStyle=d.color; ctx.fill();
+  ctx.fillStyle='#1f2937'; ctx.font='8px DM Sans,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Disk',W/2,H/2+3);
+  // Arrow & label
+  ctx.strokeStyle='#6b7280'; ctx.lineWidth=0.8;
+  ctx.beginPath(); ctx.moveTo(W/2,H/2+12); ctx.lineTo(W/2,H/2+zone*2.5-2); ctx.stroke();
+  ctx.fillStyle='#374151'; ctx.font='9px DM Sans,sans-serif';
+  ctx.fillText(`ZOI: ${zone.toFixed(1)} mm`,W/2+zone*2.5+10,H/2);
+}
+updateZOI();
+
+// ============================================================
+// U2T2: IMMUNE RESPONSE
+// ============================================================
+let immuneMode='primary';
+function showImmune(mode){
+  immuneMode=mode;
+  document.getElementById('immBtn1').classList.toggle('active',mode==='primary');
+  document.getElementById('immBtn2').classList.toggle('active',mode==='secondary');
+  drawImmuneGraph();
+}
+function drawImmuneGraph(){
+  const canvas=document.getElementById('immuneCanvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth*2; canvas.height=400;
+  ctx.scale(2,2);
+  const W=canvas.width/2,H=canvas.height/2;
+  ctx.clearRect(0,0,W,H);
+  const pad={l:50,r:10,t:15,b:35};
+  const gW=W-pad.l-pad.r,gH=H-pad.t-pad.b;
+  const nPts=100;
+  function abCurve(t,start,peak,width,height){
+    return height*Math.exp(-Math.pow(t-peak,2)/(2*width*width));
+  }
+  const days=Array.from({length:nPts},(_,i)=>i*1.4);
+  let primary, secondary;
+  if(immuneMode==='primary'){
+    primary=days.map(d=>Math.max(0,abCurve(d,0,45,15,80)));
+    secondary=days.map(()=>0);
+    document.getElementById('immuneInfo').textContent='Primary response: First exposure. 1–2 week lag phase while B cells differentiate. Antibody levels peak at 2–3 weeks then decline. Memory B and T cells form — ready for future exposure.';
+  } else {
+    primary=days.map(d=>Math.max(0,abCurve(d,0,45,15,80)));
+    secondary=days.map(d=>Math.max(0,d>60?abCurve(d,0,80,12,800*Math.max(0,(d-60)/40)):0));
+    document.getElementById('immuneInfo').textContent='Secondary response: Second exposure (same antigen). Memory cells respond rapidly (2–3 days). Antibody levels rise much faster and higher (10–100× more). Longer lasting immunity. This is the basis of vaccine boosters.';
+  }
+  // Grid
+  [0,25,50,75,100].forEach(v=>{
+    const y=pad.t+gH*(1-v/100);
+    ctx.strokeStyle='#f3f4f6'; ctx.lineWidth=0.5;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+gW,y); ctx.stroke();
+    ctx.fillStyle='#9ca3af'; ctx.font='8px sans-serif'; ctx.textAlign='right';
+    ctx.fillText(v,pad.l-3,y+3);
+  });
+  function drawCurve(data,color,label){
+    const mx=Math.max(...data,1);
+    ctx.beginPath();
+    data.forEach((v,i)=>{
+      const x=pad.l+gW*i/(nPts-1);
+      const y=pad.t+gH*(1-v/mx);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.strokeStyle=color; ctx.lineWidth=2; ctx.stroke();
+  }
+  drawCurve(primary,'#3b82f6','Primary');
+  if(immuneMode==='secondary') drawCurve(secondary,'#7c3aed','Secondary');
+  // Exposure markers
+  ctx.strokeStyle='#ef4444'; ctx.lineWidth=1; ctx.setLineDash([3,2]);
+  ctx.beginPath(); ctx.moveTo(pad.l,pad.t); ctx.lineTo(pad.l,pad.t+gH); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#ef4444'; ctx.font='8px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('1st exposure',pad.l+5,pad.t+12);
+  if(immuneMode==='secondary'){
+    const sx=pad.l+gW*60/139;
+    ctx.strokeStyle='#7c3aed'; ctx.setLineDash([3,2]);
+    ctx.beginPath(); ctx.moveTo(sx,pad.t); ctx.lineTo(sx,pad.t+gH); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#7c3aed'; ctx.fillText('2nd exposure',sx+5,pad.t+12);
+  }
+  ctx.fillStyle='#374151'; ctx.font='9px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Time (days) →',pad.l+gW/2,H-3);
+  ctx.fillStyle='#374151'; ctx.textAlign='right';
+  ctx.save(); ctx.translate(12,pad.t+gH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('Antibody level (relative)',0,0); ctx.restore();
+}
+showImmune('primary');
+
+// ============================================================
+// U2T2: VACCINE DEVELOPMENT
+// ============================================================
+(function buildVaccSteps(){
+  const steps=[
+    {label:'1. Basic research',color:'#dbeafe',desc:'Identify pathogen antigens that trigger an immune response. Study pathogen structure, life cycle, and host interaction. Animal model testing begins.'},
+    {label:'2. Preclinical',color:'#f3e8ff',desc:'Laboratory and animal testing. Evaluate safety, immune response, and effective dosage. If promising, apply for approval to begin human trials.'},
+    {label:'3. Phase I',color:'#fef9c3',desc:'Small group of healthy volunteers (20–100). Assess safety and dosage. Monitor for adverse effects. Typically lasts months.'},
+    {label:'4. Phase II',color:'#dcfce7',desc:'Larger group (hundreds). Evaluate immune response, dosage, and schedule. Includes different demographics.'},
+    {label:'5. Phase III',color:'#ffedd5',desc:'Thousands to tens of thousands of participants. Confirm efficacy, monitor rare side effects. Randomised controlled trials. Gold standard evidence.'},
+    {label:'6. Regulatory review',color:'#fce7f3',desc:'Health authorities (e.g. TGA in Australia) review all data. Approval granted only if benefits clearly outweigh risks.'},
+    {label:'7. Distribution & surveillance',color:'#f1f5f9',desc:'Mass vaccination programs begin. Ongoing pharmacovigilance monitors real-world safety and effectiveness. Outbreak models guide rollout strategy.'}
+  ];
+  const cont=document.getElementById('vaccSteps');
+  cont.innerHTML=steps.map((s,i)=>`
+    <div style="display:flex;align-items:center;">
+      <button onclick="showVaccStep(${i})" style="background:${s.color};border:1px solid #ccc;border-radius:8px;padding:0.4rem 0.7rem;font-size:0.72rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;margin:2px;">${s.label}</button>
+      ${i<steps.length-1?'<span style="font-size:0.8rem;color:#aaa;margin:0 1px;">→</span>':''}
+    </div>
+  `).join('');
+  window._vaccSteps=steps;
+  showVaccStep(0);
+})();
+function showVaccStep(i){
+  const s=window._vaccSteps[i];
+  document.getElementById('vaccStepInfo').innerHTML=`<strong>${s.label}</strong><br><br>${s.desc}`;
+}
+
+// ============================================================
+// U2T2: PATHOGEN DATA
+// ============================================================
+const pathogenData={
+  prion:{name:'Prion',desc:'Infectious misfolded protein (PrPSc). No DNA or RNA — the only known infectious agent without nucleic acid. Causes normal proteins to misfold, creating plaques in brain tissue. Examples: BSE (mad cow disease), Creutzfeldt-Jakob disease. Extremely resistant to heat and disinfection. No treatment currently available.',icon:'🧩'},
+  virus:{name:'Virus',desc:'Non-living acellular particles. Structure: nucleic acid (DNA or RNA) + protein capsid ± lipid envelope. Uses host cell machinery to replicate. Examples: Influenza, HIV, SARS-CoV-2, Ebola. Much smaller than bacteria (~20–300nm). Cannot be treated with antibiotics. Treated with antivirals or prevented by vaccines.',icon:'🦠'},
+  bacteria:{name:'Bacteria',desc:'Prokaryotic organisms. Single circular chromosome, cell wall, ribosomes. Some produce exotoxins (secreted) or have endotoxins (LPS cell wall component). Examples: Staphylococcus, Tuberculosis, Cholera, E. coli. Can be treated with antibiotics (target prokaryote-specific structures). Resistance is a major public health concern.',icon:'🔵'},
+  fungi:{name:'Fungi',desc:'Eukaryotic organisms. Most are saprophytes but some are pathogenic. Infections called mycoses. Examples: Candida albicans (thrush), Tinea (ringworm), Aspergillus (aspergillosis). Cell wall contains chitin (not found in humans). Treated with antifungal agents (e.g. fluconazole). Harder to treat than bacteria due to eukaryotic similarity.',icon:'🍄'},
+  protist:{name:'Protist',desc:'Eukaryotic, mostly single-celled. Diverse group of parasitic pathogens. Examples: Plasmodium (malaria — transmitted by Anopheles mosquito), Trypanosoma (sleeping sickness), Giardia (intestinal parasite). Complex life cycles often involving multiple hosts. Treated with antiparasitic drugs.',icon:'🌀'},
+  parasite:{name:'Parasite',desc:'Multicellular organisms living at host\'s expense. Examples: tapeworms (Taenia), roundworms (Ascaris), schistosomes, ectoparasites (lice, mites). Can act as vectors for other pathogens. Transmission: contaminated food/water, skin contact, insect vectors. Treated with anthelmintic drugs.',icon:'🪱'}
+};
+function showPathogen(key, el){
+  document.querySelectorAll('#pathogenBtns .pill').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const d=pathogenData[key];
+  document.getElementById('pathogenInfo').innerHTML=`<strong>${d.icon} ${d.name}</strong><br><br>${d.desc}`;
+}
+
+// ============================================================
+// QUIZ SYSTEM — RANDOMISED, QCAA COGNITIVE VERB LEVELLED
+// Each question targets a specific verb from the QCAA Glossary
+// of Cognitive Verbs (General Syllabuses, January 2018):
+//   Identify / Recall / Describe / Distinguish / Compare /
+//   Explain / Analyse / Interpret / Evaluate / Justify
+// Answers are randomised on every render.
+// 5 questions drawn randomly from a large bank each time.
+// ============================================================
+
+const VERB_STYLE={
+  'Identify':   {bg:'#dbeafe',tc:'#1e40af'},
+  'Recall':     {bg:'#e0f2fe',tc:'#075985'},
+  'Describe':   {bg:'#dcfce7',tc:'#166534'},
+  'Distinguish':{bg:'#fef9c3',tc:'#854d0e'},
+  'Compare':    {bg:'#fef9c3',tc:'#854d0e'},
+  'Explain':    {bg:'#ffedd5',tc:'#9a3412'},
+  'Analyse':    {bg:'#f3e8ff',tc:'#6b21a8'},
+  'Interpret':  {bg:'#fce7f3',tc:'#9d174d'},
+  'Evaluate':   {bg:'#fee2e2',tc:'#991b1b'},
+  'Justify':    {bg:'#fdf4ff',tc:'#701a75'},
+};
+
+// Q format: {verb, q, correct (string), wrong:['...','...','...'(up to 3)], exp}
+// On display: correct + up to 3 wrong are shuffled into 4 options.
+
+const QB={
+  t1:[
+    {verb:'Identify',q:'Which structure is ABSENT in prokaryotic cells but present in eukaryotic cells?',
+     correct:'Membrane-bound nucleus',
+     wrong:['Ribosome','Cell membrane','Circular DNA'],
+     exp:'Prokaryotes have DNA free in the cytoplasm as a circular chromosome — no nuclear membrane. Both cell types have ribosomes, a cell membrane, and cytoplasm.'},
+
+    {verb:'Identify',q:'Which organelle is the main site of ATP production via aerobic respiration?',
+     correct:'Mitochondrion',
+     wrong:['Golgi apparatus','Rough ER','Lysosome'],
+     exp:'Mitochondria house the Krebs cycle (matrix) and electron transport chain (inner membrane cristae) — producing the majority of the cell\'s ATP.'},
+
+    {verb:'Identify',q:'Which transport type moves substances AGAINST their concentration gradient using ATP?',
+     correct:'Active transport',
+     wrong:['Facilitated diffusion','Simple diffusion','Osmosis'],
+     exp:'Active transport uses ATP-powered carrier proteins (pumps, e.g. Na⁺/K⁺ ATPase) to move molecules from low to high concentration. All other options are passive — no ATP required.'},
+
+    {verb:'Recall',q:'Which stem cell type can form ANY cell including extraembryonic tissue (placenta)?',
+     correct:'Totipotent',
+     wrong:['Pluripotent','Multipotent','Unipotent'],
+     exp:'Totipotent cells (zygote, 1–4 cell embryo) can form all body cells AND extraembryonic structures. Pluripotent cells can form all body cell types but NOT placenta.'},
+
+    {verb:'Recall',q:'The Golgi apparatus is best described as:',
+     correct:'Modifies, packages and ships proteins/lipids received from the rough ER',
+     wrong:['Synthesises proteins on membrane-bound ribosomes','Produces ATP through oxidative phosphorylation','Performs intracellular digestion using hydrolytic enzymes'],
+     exp:'The Golgi is the cell\'s "post office" — it receives vesicles from rough ER, modifies cargo (e.g. glycosylation), then packages and dispatches vesicles to their destinations (secretion, lysosomes, membrane).'},
+
+    {verb:'Describe',q:'Which correctly describes the SA:V ratio as a cell increases in size?',
+     correct:'SA:V decreases — volume grows faster (cubed) than surface area (squared), limiting diffusion efficiency',
+     wrong:['SA:V increases — larger cells have more total surface area for exchange','SA:V stays constant — both SA and volume scale proportionally','SA:V doubles every time the cell doubles in diameter'],
+     exp:'When linear dimension doubles: SA ×4, volume ×8. So SA:V halves. Larger cells are less efficient at diffusion — this limits maximum cell size and is why large organisms evolved specialised exchange systems.'},
+
+    {verb:'Describe',q:'Describe the role of glycoproteins in the fluid mosaic model.',
+     correct:'Project from the outer membrane surface; function in cell recognition, signalling and immune self/non-self identification',
+     wrong:['Form the hydrophobic fatty acid core that prevents ion leakage across the bilayer','Act as ATP-powered pumps moving ions against concentration gradients','Are the primary structural phospholipids giving the membrane its fluidity'],
+     exp:'Glycoproteins (protein + carbohydrate chains on extracellular face) act as recognition sites for hormones, antibodies and other cells. They allow the immune system to identify self from non-self — critical in tissue typing and immune responses.'},
+
+    {verb:'Describe',q:'Which correctly describes endocytosis?',
+     correct:'Membrane invaginates around extracellular material forming an internal vesicle — energy required',
+     wrong:['Vesicles inside the cell fuse with the membrane releasing contents outside — energy required','Small nonpolar molecules diffuse through the phospholipid bilayer — no energy needed','Polar molecules pass through protein channels down their gradient — no energy needed'],
+     exp:'Endocytosis (phagocytosis, pinocytosis, receptor-mediated) engulfs external material by membrane infolding → vesicle pinches inward. It is active — requires ATP and cytoskeletal rearrangement. Exocytosis is the reverse.'},
+
+    {verb:'Distinguish',q:'Distinguish between simple diffusion and facilitated diffusion.',
+     correct:'Simple diffusion: small nonpolar molecules cross the bilayer directly, no protein. Facilitated: polar/charged molecules use specific protein channels — still passive, no ATP.',
+     wrong:['Simple diffusion uses protein channels; facilitated crosses the bilayer directly — both use ATP','Simple diffusion moves molecules against their gradient; facilitated moves them with it using pumps','They are identical — the terms are interchangeable in biology'],
+     exp:'Key distinction: simple diffusion (O₂, CO₂, lipid-soluble molecules) — no protein, no energy. Facilitated diffusion (glucose, ions) — needs a specific channel/carrier protein but still NO ATP. Both are passive, driven by concentration gradients.'},
+
+    {verb:'Compare',q:'Compare prokaryotic and eukaryotic cells. Which statement is correct?',
+     correct:'Both have ribosomes and a cell membrane; only eukaryotes have membrane-bound organelles and a nucleus',
+     wrong:['Prokaryotes have a nucleus but lack mitochondria; eukaryotes have both','Both have a nucleus but prokaryotes lack chloroplasts only','Prokaryotes are larger and contain more organelles than eukaryotes'],
+     exp:'Shared features: ribosomes, cell membrane, cytoplasm, DNA. Eukaryote-only: membrane-bound nucleus, mitochondria, ER, Golgi, lysosomes. Prokaryote-only: nucleoid region (free DNA), often a cell wall (peptidoglycan), plasmids, pili, flagella.'},
+
+    {verb:'Distinguish',q:'Cell A has abundant mitochondria. Cell B has abundant ribosomes and rough ER. Distinguish their likely primary functions.',
+     correct:'Cell A is highly metabolically active (e.g. muscle) — mitochondria supply ATP. Cell B is a secretory cell (e.g. pancreatic cell) — rough ER and ribosomes produce proteins for export.',
+     wrong:['Cell A secretes proteins; Cell B performs aerobic respiration — mitochondria and ribosomes serve identical functions','Both cells perform the same function — organelle number only reflects cell age','Cell A is a plant cell; Cell B is an animal cell — this is the only meaningful difference'],
+     exp:'Organelle composition reflects function. High mitochondria = high ATP demand (muscle, liver, sperm). High ribosome/rough ER = high protein secretion (enzyme-producing cells, antibody-secreting plasma cells, goblet cells). Examining electron micrographs to infer cell function is a core skill.'},
+
+    {verb:'Explain',q:'Explain why cell size is limited by surface area-to-volume ratio.',
+     correct:'As cells grow, SA:V falls. Diffusion rate (∝ SA) cannot supply nutrients or remove wastes fast enough for the entire volume — the cell would starve or accumulate toxic metabolic waste.',
+     wrong:['Cell size is limited by nuclear DNA — larger cells would need more genes to function','Cells are limited by membrane fluidity — large cells lose cholesterol and become rigid','SA:V increases with cell size, making large cells more efficient, but they are limited by nuclear size'],
+     exp:'Fick\'s Law: diffusion rate ∝ SA × concentration gradient. As a cell grows, volume (metabolic demand) grows faster than SA (exchange capacity). The centre of a large cell becomes too distant from the membrane for diffusion to supply it in time. This is why large organisms evolved lungs, circulatory systems and villi.'},
+
+    {verb:'Explain',q:'Explain how the fluid mosaic model accounts for selective permeability.',
+     correct:'The hydrophobic phospholipid core blocks polar/large molecules. Specific integral proteins (channels, carriers, pumps) provide selective pathways — different cell types express different proteins, so permeability varies.',
+     wrong:['The membrane is equally permeable to all molecules because its fluid nature allows any substance to slide through','Selective permeability is due to cholesterol pores of fixed size that filter molecules by weight','Glycoprotein sugar chains chemically bind permitted molecules and destroy those they reject'],
+     exp:'Two barriers: (1) hydrophobic core (fatty acid tails) blocks ions and polar molecules. (2) Specific transmembrane proteins provide selective gates. Different cells express different membrane proteins — a red blood cell has different permeability properties to a kidney tubule cell, even though both are eukaryotic.'},
+
+    {verb:'Explain',q:'Why are pluripotent rather than unipotent stem cells used in therapies to repair multiple tissue types?',
+     correct:'Pluripotent cells can differentiate into any body cell type and be guided to a target lineage. Unipotent cells produce only one cell type — useless if that type is not the one needed.',
+     wrong:['Unipotent cells are preferred — they are easier to control and less likely to cause immune rejection','Pluripotent cells are used because they form extraembryonic tissue needed for the therapy to work','There is no functional difference — both types can differentiate into any body cell type equally'],
+     exp:'Potency = range of cell types producible. Unipotent (e.g. epidermal stem cells) → one lineage only. Pluripotent (embryonic stem cells, iPSCs) → virtually any somatic cell. Therapeutic flexibility requires pluripotency — the cells can be guided by signalling factors to become cardiomyocytes, neurons, beta cells, etc.'},
+
+    {verb:'Analyse',q:'1 cm agar cube: 100% diffused in 10 min. 3 cm cube: 30% diffused in 10 min. Analyse what this tells us about SA:V and diffusion.',
+     correct:'1 cm cube: SA:V = 6, complete diffusion. 3 cm cube: SA:V = 2, diffusion cannot reach the core in the same time. Lower SA:V = less efficient exchange — models why large cells are limited.',
+     wrong:['The data shows agar composition slows diffusion — cube size is irrelevant to the result','The 3 cm cube absorbs less because it has less TOTAL surface area than the 1 cm cube','Diffusion rate increases with volume — so larger cubes should eventually absorb more per unit time'],
+     exp:'SA:V: 1 cm = 6 cm²/cm³; 3 cm = 2 cm²/cm³. Despite having 9× more total surface area, the 3 cm cube\'s lower SA:V ratio means its centre is too far from any face for diffusion to reach in 10 min. This directly models the constraint on cell size — and why agar cube experiments are used to visualise this concept.'},
+
+    {verb:'Evaluate',q:'Evaluate: "Stem cell therapies are ethically unproblematic because they cure disease."',
+     correct:'Oversimplification. Embryonic stem cells raise concerns about embryo destruction. iPSCs and adult stem cells reduce but do not eliminate concerns. Benefits must be weighed against ethical implications — not assumed to override them.',
+     wrong:['Correct — disease cure always morally outweighs any ethical concern about the source of the cells','Correct — all stem cells are derived from adult tissue and carry no ethical concerns','Incorrect — stem cells have no therapeutic value, so the ethical debate is irrelevant'],
+     exp:'Evaluating requires weighing: benefits (regenerative medicine, degenerative disease, spinal cord injury) against concerns (embryo destruction for ESCs, equitable access, tumour risk with pluripotent cells). iPSCs (induced from adult cells) largely bypass the embryo concern but carry other risks. A strong evaluation acknowledges both sides rather than dismissing either.'},
+  ],
+
+  t2:[
+    {verb:'Identify',q:'Which enzyme catalyses breakdown of starch into maltose?',
+     correct:'Amylase',
+     wrong:['Lipase','Protease','Lactase'],
+     exp:'Salivary and pancreatic amylase cleave α-1,4-glycosidic bonds in starch, producing maltose and dextrins. Protease acts on proteins; lipase on triglycerides.'},
+
+    {verb:'Identify',q:'Where does ALL glucose and ALL amino acid reabsorption from the nephron filtrate occur?',
+     correct:'Proximal convoluted tubule',
+     wrong:['Loop of Henle','Collecting duct','Distal convoluted tubule'],
+     exp:'The proximal tubule reabsorbs ~100% of filtered glucose and amino acids (via Na⁺-linked co-transporters), ~70% of water, and significant ions. It has microvilli (brush border) and abundant mitochondria for active transport.'},
+
+    {verb:'Describe',q:'Describe the role of villi in nutrient absorption.',
+     correct:'Finger-like projections that massively increase intestinal surface area; contain capillaries (absorb glucose, amino acids) and lacteals (absorb fatty acids). Microvilli further amplify SA ~20×.',
+     wrong:['Folds in the stomach wall that churn food and mix it with gastric acid for mechanical digestion','Secretory structures that release digestive enzymes into the gut lumen to break down food','Structures in the large intestine responsible for absorbing water from undigested food residue'],
+     exp:'Villi increase small intestine surface area from ~0.3 m² to ~30–250 m² — enabling rapid absorption. Each villus: capillary network (water-soluble nutrients → blood → portal vein → liver) + lacteal (fats → lymph → systemic circulation). Microvilli on epithelial cells = brush border, site of final digestion enzymes.'},
+
+    {verb:'Describe',q:'Describe the structure of an enzyme active site and why it determines substrate specificity.',
+     correct:'A uniquely shaped region of the enzyme (formed by tertiary structure/R-group interactions) that is complementary in shape and charge to one specific substrate — hence one enzyme, one substrate.',
+     wrong:['A flat, nonspecific binding surface that accepts any molecule contacting the enzyme','Located on the ribosome where the enzyme is assembled; changes shape as amino acids are added','Permanently changes shape after each reaction to prevent the same substrate rebinding'],
+     exp:'Active site shape emerges from enzyme tertiary structure (folding). Specific amino acid R-groups create precise geometry and charge distribution. Even one amino acid substitution can abolish activity (e.g. sickle-cell haemoglobin). This is why enzymes are specific and why anything disrupting tertiary structure (denaturation) destroys function.'},
+
+    {verb:'Distinguish',q:'Distinguish between the lock-and-key and induced-fit models of enzyme action.',
+     correct:'Lock-and-key (Fischer): active site is rigid, pre-formed to fit substrate exactly. Induced-fit (Koshland): active site is flexible, adjusts shape slightly on substrate binding — more accurate model.',
+     wrong:['Lock-and-key: active site changes shape permanently after catalysis. Induced-fit: active site stays rigid throughout','Both describe the same mechanism — induced-fit is just an older name for the same process','Lock-and-key applies only to digestive enzymes; induced-fit applies only to intracellular metabolic enzymes'],
+     exp:'Lock-and-key (1894): static — substrate fits like a key into a pre-formed lock. Induced-fit (1958): dynamic — the active site flexes upon substrate approach (like a hand in a glove). Induced-fit better explains: why some substrates bind but aren\'t catalysed, allosteric regulation, and how inhibitors distort enzyme shape.'},
+
+    {verb:'Compare',q:'Compare active and passive transport across the cell membrane.',
+     correct:'Both move substances across the membrane. Passive: moves DOWN concentration gradient — no ATP. Active: moves AGAINST gradient — requires ATP and carrier proteins.',
+     wrong:['Active moves substances down the gradient; passive moves them against it — neither requires ATP','Both require ATP; difference is that passive uses channels while active uses pumps','Passive applies only to gases; active applies only to ions; sugars can use both equally'],
+     exp:'The fundamental comparison: driving force and energy. Passive (diffusion, facilitated diffusion, osmosis) = concentration gradient drives movement — spontaneous, no energy input. Active (Na⁺/K⁺ pump, glucose uptake in gut) = works against gradient, needs direct ATP or gradient-coupled energy. Both may use membrane proteins, but only active transport requires energy expenditure.'},
+
+    {verb:'Explain',q:'Explain how structural features of the glomerulus allow efficient filtration.',
+     correct:'Wide afferent/narrow efferent arterioles → high hydrostatic pressure. Fenestrated capillary walls (pores). Large total surface area. Together: rapid ultrafiltration of small molecules into Bowman\'s capsule.',
+     wrong:['The glomerulus uses active transport pumps to selectively move specific molecules into Bowman\'s capsule','Low blood pressure in the glomerulus creates suction drawing filtrate into the capsule','Thick muscular glomerular walls squeeze blood, forcing molecules through a size-selective membrane'],
+     exp:'Three structural adaptations for efficient filtration: (1) Pressure: afferent wider than efferent → high hydrostatic pressure drives filtration. (2) Fenestrated capillaries: large pores allow rapid fluid movement. (3) Large SA: many glomeruli per nephron. Result: ~180 L filtrate produced/day (99% reabsorbed). Only large proteins and cells are excluded — filtration is by size and charge.'},
+
+    {verb:'Explain',q:'Explain how high temperature above the optimum denatures an enzyme.',
+     correct:'Excess heat disrupts weak bonds (H-bonds, ionic, hydrophobic interactions) maintaining tertiary structure → active site changes shape → substrate no longer fits → enzyme-substrate complexes cannot form → rate falls to zero.',
+     wrong:['High temperature breaks covalent peptide bonds, releasing individual amino acids and destroying primary structure','High temperature slows molecular movement so substrate collisions with the active site become less frequent','High temperature causes the substrate to permanently denature, making it unable to enter the active site'],
+     exp:'Denaturation disrupts NON-COVALENT bonds (H-bonds, ionic, hydrophobic, Van der Waals) — NOT the peptide backbone. Primary structure (amino acid sequence) is preserved but tertiary structure is lost. Active site distorts → no substrate binding → no catalysis. This is irreversible at high temperatures (unlike cold, where tertiary structure can refold).'},
+
+    {verb:'Analyse',q:'Enzyme assay results: pH 2 = high activity; pH 4 = moderate; pH 7 = low; pH 9 = none. Analyse which enzyme was most likely tested.',
+     correct:'Pepsin — optimum pH ~2, consistent with its role in the highly acidic stomach environment where it digests proteins.',
+     wrong:['Amylase — optimum pH ~2, reflecting its origin in the acidic salivary glands','Trypsin — optimum pH ~2, appropriate for its role in the duodenum','Lipase — optimum pH ~2, reflecting its gastric origin and fat-digesting role'],
+     exp:'Peak activity at pH 2 → strongly acidic optimum → pepsin (stomach, pH 1.5–3.5). Amylase optimum: pH 6.7–7.0 (saliva/pancreas). Trypsin/chymotrypsin: pH 7.5–8.5 (alkaline duodenum). Lipase: pH 7–8. Analysing a pH activity profile allows identification of the enzyme by matching its optimum to known physiological environments.'},
+
+    {verb:'Analyse',q:'Molecule X: present in plasma AND filtrate, absent from urine. Molecule Y: present in plasma, absent from filtrate AND urine. Analyse the nephron fate of each.',
+     correct:'X: filtered at glomerulus, completely reabsorbed by tubules (e.g. glucose). Y: too large to be filtered — remains in blood throughout (e.g. plasma albumin).',
+     wrong:['X is secreted by tubule cells into the filtrate; Y is actively transported out of urine back into blood','X bypasses the kidney entirely; Y is filtered but immediately excreted in urine before reabsorption','X and Y are both filtered but X is secreted back — Y is neither filtered nor reabsorbed anywhere'],
+     exp:'Glomerular filtration is size/charge selective — small molecules pass (glucose, urea, ions), large proteins do not. X appears in filtrate (passes glomerulus) but not urine → fully reabsorbed (glucose — proximal tubule, 100% reabsorption). Y absent from filtrate → molecular weight too high for pores (albumin, ~69 kDa). Proteinuria (protein in urine) indicates glomerular damage.'},
+
+    {verb:'Interpret',q:'Enzyme rate vs substrate concentration: rate rises steeply from 0–20 mM then plateaus. Interpret the plateau.',
+     correct:'All active sites are occupied (saturated) at ~20 mM. Further substrate cannot increase rate — no free active sites available. This plateau = Vmax for the given enzyme concentration.',
+     wrong:['The plateau indicates the enzyme is being denatured by excess substrate concentration','Substrate is running out of energy to bind the active site — a kinetic energy limit','The reaction has reached equilibrium — forward and reverse reaction rates are equal'],
+     exp:'Michaelis-Menten kinetics: at low [S], rate ∝ [S] (more substrate → more ES complexes). At high [S], every active site is occupied at all times → adding more substrate cannot increase the rate of product formation. Vmax = maximum rate at a given enzyme concentration. Km = [S] at half-Vmax = measure of enzyme-substrate affinity. This graph interpretation is a core skill.'},
+
+    {verb:'Evaluate',q:'Evaluate: "Competitive inhibitors are more dangerous than non-competitive inhibitors because they permanently block the active site."',
+     correct:'Incorrect on both counts. Competitive inhibition is reversible — increasing substrate out-competes the inhibitor. Non-competitive inhibitors often bind irreversibly, permanently reducing activity regardless of substrate concentration.',
+     wrong:['Correct — competitive inhibitors bind covalently to the active site and cannot be displaced under any conditions','Partially correct — competitive inhibitors are always irreversible, but non-competitive inhibitors are harmless','Both types are equally dangerous because both permanently denature the enzyme at any concentration'],
+     exp:'Competitive inhibitors (e.g. statins competing with HMG-CoA reductase substrate) are typically REVERSIBLE — increasing [substrate] displaces them. Some are therapeutically exploited. Non-competitive inhibitors bind allosteric sites and often IRREVERSIBLY change enzyme conformation (e.g. organophosphate nerve agents permanently inhibiting acetylcholinesterase). Evaluating this claim requires distinguishing reversible/irreversible, not just competitive/non-competitive.'},
+  ],
+
+  t3:[
+    {verb:'Identify',q:'Where in the cell does glycolysis occur?',
+     correct:'Cytoplasm (cytosol)',
+     wrong:['Mitochondrial matrix','Inner mitochondrial membrane','Nucleus'],
+     exp:'Glycolysis requires no organelles — it occurs in the cytosol. This is why it functions in anaerobic conditions and in prokaryotes. Pyruvate produced by glycolysis then enters the mitochondria for aerobic respiration if O₂ is available.'},
+
+    {verb:'Identify',q:'What is the final electron acceptor in the mitochondrial electron transport chain?',
+     correct:'Oxygen (O₂)',
+     wrong:['Carbon dioxide (CO₂)','NAD⁺','ADP'],
+     exp:'O₂ is the terminal electron acceptor. Electrons passed along ETC complexes are ultimately combined with O₂ and H⁺ to form water (2H⁺ + 2e⁻ + ½O₂ → H₂O). This is why aerobic respiration requires oxygen and why its absence halts the ETC, preventing ATP production.'},
+
+    {verb:'Describe',q:'Describe the net inputs and outputs of the light-dependent reactions of photosynthesis.',
+     correct:'Inputs: light energy, water (H₂O). Outputs: ATP, NADPH, oxygen (O₂ — released from photolysis of water).',
+     wrong:['Inputs: CO₂ and ATP. Outputs: glucose, water and oxygen','Inputs: glucose and oxygen. Outputs: CO₂, water and ATP','Inputs: light and CO₂. Outputs: glucose, NADPH and O₂'],
+     exp:'Light-dependent reactions (thylakoid membranes): photolysis splits H₂O → O₂ + H⁺ + e⁻. Light drives electron flow through PSII and PSI → produces ATP (photophosphorylation) and NADPH. These are then consumed by the Calvin cycle (light-independent reactions). O₂ is the atmospheric byproduct.'},
+
+    {verb:'Describe',q:'Describe the structural and functional differences between xylem and phloem.',
+     correct:'Xylem: dead, lignified cells with no end walls — transports water and minerals upward only (cohesion-tension). Phloem: living sieve tube cells + companion cells — transports sugars bidirectionally (pressure flow).',
+     wrong:['Xylem transports sugars bidirectionally; phloem transports water upward — both are dead cells','Both are dead cells at maturity; xylem moves water, phloem moves minerals in opposite directions','Xylem found only in roots; phloem found only in leaves — they do not overlap in location'],
+     exp:'Xylem: tracheids and vessel elements die → thick lignified walls for support + hollow tubes for water flow. Driven by transpiration pull (cohesion-tension). Phloem: living sieve tube elements (pores in end walls) supported by companion cells (metabolically active). Transports sucrose from sources (leaves) to sinks (roots, fruits, meristems) — bidirectional, pressure-driven.'},
+
+    {verb:'Compare',q:'Compare aerobic and anaerobic respiration.',
+     correct:'Both begin with glycolysis (cytoplasm, net 2 ATP). Aerobic: Krebs + ETC in mitochondria, requires O₂, ~36–38 ATP total, products CO₂ + H₂O. Anaerobic: glycolysis only, no O₂, 2 ATP, produces lactate (animals) or ethanol + CO₂ (yeast).',
+     wrong:['Anaerobic produces more ATP (36–38) than aerobic (2) because no energy is wasted on water production','Aerobic occurs in cytoplasm only; anaerobic occurs exclusively in mitochondria','Both produce identical ATP yields — the difference is only that aerobic requires oxygen while anaerobic does not'],
+     exp:'Critical comparison: shared glycolysis (cytoplasm, 2 ATP net). Aerobic: 18–19× more efficient — Krebs cycle + ETC fully oxidise glucose to CO₂ + H₂O, extracting ~36–38 ATP. Anaerobic: pyruvate reduced to lactate/ethanol to regenerate NAD⁺ for continued glycolysis — low yield but O₂-independent. Used by muscles in intense exercise, fermentation in yeast.'},
+
+    {verb:'Distinguish',q:'Distinguish between catabolism and anabolism, and state the role of ATP in coupling them.',
+     correct:'Catabolism breaks complex molecules down, releasing energy (e.g. respiration). Anabolism builds complex molecules, requiring energy (e.g. protein synthesis). ATP captures catabolic energy and delivers it to anabolic reactions.',
+     wrong:['Catabolism builds molecules and releases energy; anabolism breaks them down and stores energy — ATP links them as a carrier molecule','Both produce ATP; catabolism uses oxygen while anabolism does not — this is the only meaningful distinction','Catabolism is the plant term; anabolism is the animal term — they describe identical processes in different organisms'],
+     exp:'Metabolism = catabolism + anabolism. Catabolism (glycolysis, β-oxidation, proteolysis) releases energy from complex molecules — some captured as ATP. Anabolism (protein synthesis, DNA replication, fatty acid synthesis, photosynthesis dark reactions) consumes ATP to build complexity. ATP is the universal energy currency — it makes energy available where needed, coupling the two processes across space and time within the cell.'},
+
+    {verb:'Explain',q:'Explain how alveolar and capillary structure allows efficient gas exchange in the lungs.',
+     correct:'Large total SA (~70 m²), very thin walls (single-cell type I pneumocytes, ~0.2 µm), moist surface (gases dissolve), dense capillary network (maintains steep O₂/CO₂ gradients). Together: maximise Fick\'s Law diffusion rate.',
+     wrong:['Alveoli are rigid thick-walled structures that force air through at high pressure, actively pumping gases into the blood','Efficient exchange results from slow blood flow in capillaries — giving maximum diffusion time per red cell','Alveoli have few capillaries, maximising the distance for diffusion and preventing gas from diffusing back'],
+     exp:'Fick\'s Law: diffusion rate ∝ (SA × concentration gradient × solubility) / diffusion distance. Alveoli maximise SA (hundreds of millions of tiny sacs), minimise diffusion distance (type I cells extremely flat), maintain gradient (ventilation replaces CO₂-rich air; perfusion carries O₂ away), and moist surface dissolves gases. Every structural feature serves Fick\'s Law.'},
+
+    {verb:'Explain',q:'Explain how guard cells control stomatal opening and closing.',
+     correct:'Light: K⁺ pumped into guard cells → osmotic water influx → turgid → cells bow apart (thick inner wall curves outward) → stomata open. ABA/drought: K⁺ exits → water follows → flaccid → stomata close.',
+     wrong:['Guard cells contract like muscle fibres in response to CO₂ concentration, squeezing the stomatal pore open','Stomata are permanently open during daylight and permanently closed at night — guard cells have no active role','Guard cells use exocytosis to expel water, creating turgor that forces the pore open against membrane tension'],
+     exp:'Guard cell turgor changes are the mechanism: Light → H⁺-ATPase activated → proton export → membrane hyperpolarisation → K⁺ influx via channels → osmotic water uptake → turgid cells bow apart (kidney-shaped cells with thick inner walls → pore opens). ABA (drought/darkness) reverses: K⁺ channel opens → K⁺ efflux → water loss → flaccid → pore closes. This balances CO₂ uptake for photosynthesis against water conservation.'},
+
+    {verb:'Analyse',q:'A plant in windy, hot, low-humidity conditions shows high transpiration; same plant in still, cool, humid conditions shows low transpiration. Analyse which single factor creates the largest effect.',
+     correct:'Humidity — it directly sets the water vapour concentration gradient between the leaf interior (saturated air spaces) and atmosphere. Low humidity = steep gradient = rapid diffusion regardless of other conditions.',
+     wrong:['Temperature — it directly opens stomata via enzyme activation in guard cells, overriding all other factors','Wind — it physically removes water molecules from the leaf surface, creating a vacuum effect that dominates','Light — it is the only factor that controls stomatal opening, so without it no transpiration occurs at all'],
+     exp:'Transpiration rate ∝ water vapour gradient (leaf interior − atmosphere). Leaf interior is always near-saturated (~100% RH). The atmosphere determines the gradient. Very low humidity → enormous gradient → fast diffusion even with other unfavourable conditions. Wind reduces boundary layer resistance (steepens gradient). Temperature increases vapour pressure. Light opens stomata. But the primary driving force is Fick\'s Law — the gradient itself.'},
+
+    {verb:'Interpret',q:'A graph shows net photosynthesis rate vs light intensity. At zero light the rate is negative; at a specific point it crosses zero; above this it rises. Interpret what the zero-crossing point represents.',
+     correct:'The light compensation point — photosynthesis rate equals respiration rate. Below: respiration exceeds photosynthesis (net CO₂ release). Above: net CO₂ uptake and organic matter gain.',
+     wrong:['The maximum photosynthesis rate — the plant cannot absorb any more CO₂ above this point','The point where all stomata close — preventing both gas exchange and photosynthesis from increasing','The point where the plant stops respiring because enough ATP has accumulated'],
+     exp:'Net PS = gross PS − respiration. At zero light: only respiration → negative net rate (CO₂ released). As light increases: gross PS increases until it equals respiration → net = 0 (compensation point). Above: surplus photosynthesis → net CO₂ uptake → organic matter accumulates. Plants spending prolonged time below the compensation point (e.g. in deep shade) consume reserves — survival threshold for light-limited environments.'},
+
+    {verb:'Evaluate',q:'Evaluate the potential of artificial leaves to convert solar energy to liquid fuel, considering what natural photosynthesis tells us.',
+     correct:'Natural photosynthesis is ~1–3% solar efficient. Artificial leaves using synthetic catalysts aim to exceed this. Advantages: carbon-neutral fuel, no arable land needed. Challenges: catalyst stability/cost, scaling, and replicating the Calvin cycle\'s complex fuel synthesis.',
+     wrong:['Artificial leaves are impossible — only living cells can perform light-dependent reactions using chlorophyll','Natural photosynthesis is already ~80% efficient, making artificial leaves unnecessary and wasteful','Artificial leaves are harmful — any technology mimicking photosynthesis necessarily produces toxic industrial byproducts'],
+     exp:'Evaluating technology inspired by natural systems: Photosynthesis template = light absorption → charge separation → fuel synthesis. Artificial systems (cobalt/manganese catalysts, perovskite photovoltaics + electrolysis) mimic specific steps. Current prototypes achieve ~10% solar-to-hydrogen efficiency — already exceeding biology. Realistic evaluation: genuine advantages (scalable, carbon-neutral) + genuine challenges (no self-repair like plants have, rare-metal catalysts, energy-dense liquid fuel synthesis remains difficult).'},
+  ],
+
+  u2t1:[
+    {verb:'Identify',q:'Which hormone, released by the posterior pituitary, increases water reabsorption in the collecting duct?',
+     correct:'ADH (antidiuretic hormone / vasopressin)',
+     wrong:['Aldosterone','Insulin','Cortisol'],
+     exp:'When blood osmolarity rises above ~290 mOsm/L, hypothalamic osmoreceptors signal the posterior pituitary to release ADH. ADH inserts aquaporin-2 water channels into collecting duct cells → more water reabsorbed → concentrated urine → osmolarity falls.'},
+
+    {verb:'Identify',q:'Which correctly lists the components of the stimulus-response model in order?',
+     correct:'Stimulus → Receptor → Control centre → Effector → Response (which opposes the stimulus)',
+     wrong:['Effector → Receptor → Stimulus → Response → Control centre','Stimulus → Control centre → Receptor → Effector → Response','Receptor → Stimulus → Control centre → Response → Effector'],
+     exp:'Stimulus-response (negative feedback) model: stimulus (change detected) → receptor (sensory structure detects change) → control centre (integrates info, e.g. hypothalamus) → effector (muscle or gland that responds) → response (opposes original stimulus) → homeostasis restored. The response feeds back to reduce the stimulus — negative feedback.'},
+
+    {verb:'Describe',q:'Describe the structure of a myelinated motor neuron, including all key components.',
+     correct:'Dendrites → cell body/soma (nucleus) → axon → myelin sheath (Schwann cells, speeds conduction) → nodes of Ranvier (gaps between myelin) → axon terminal → synapse.',
+     wrong:['Axon → myelin sheath → cell body → dendrites — impulse travels from soma to dendrites in motor neurons','Motor neurons lack myelin sheaths — myelin is found only on sensory neurons','The cell body is at the axon terminal end; dendrites conduct impulses away from the soma in motor neurons'],
+     exp:'Myelinated motor neuron: multiple dendrites receive signals at cell body (soma, contains nucleus, Nissl bodies). Single long axon conducts AP AWAY from soma. Schwann cells wrap axon in lipid-rich myelin → insulation. Gaps = nodes of Ranvier → AP jumps between nodes (saltatory conduction, up to 120 m/s). Axon terminal: vesicles containing neurotransmitters, synaptic cleft, postsynaptic membrane.'},
+
+    {verb:'Describe',q:'Describe the physiological mechanisms activated in humans when body temperature rises above 37°C.',
+     correct:'Vasodilation of peripheral blood vessels (more heat radiated), sweating (evaporative cooling ~2.4 kJ/g water). Both coordinated by hypothalamus detecting rise in blood temperature.',
+     wrong:['Vasoconstriction and shivering — redirect blood to core and generate muscular heat to warm the body up','Piloerection and increased brown adipose thermogenesis — trap insulating air near the body surface','Increased thyroid hormone and adrenaline — raise metabolic rate to generate cooling metabolic byproducts'],
+     exp:'Heat response (effectors activated by hypothalamus when blood temperature rises): (1) Vasodilation — peripheral arterioles dilate → blood closer to skin → heat lost by radiation/convection/conduction. (2) Sweating — eccrine sweat glands activated → water evaporates → latent heat removed (~580 cal/g). (3) Behavioural: seeking shade, reducing activity. Response restores 37°C → thermoreceptors detect normalisation → negative feedback.'},
+
+    {verb:'Distinguish',q:'Distinguish between sensory neurons, interneurons and motor neurons.',
+     correct:'Sensory: receptors to CNS (afferent). Interneurons: within CNS, integrate signals. Motor: CNS to effectors (efferent, muscles/glands).',
+     wrong:['Sensory carry impulses FROM CNS to muscles; motor carry impulses FROM receptors to CNS; interneurons are found only in the spinal cord','All three types are structurally identical — the distinction is only in their physical location within the body','Sensory neurons are always myelinated; motor neurons are always unmyelinated; interneurons have no cell body'],
+     exp:'Neuron classification by direction and function: Sensory (afferent) = receptor distal end, conveys environmental info to CNS. Interneurons (association) = entirely within CNS, process/integrate signals, form the neural basis of reflex arcs and higher functions. Motor (efferent) = carry commands from CNS to effectors (skeletal muscle, smooth muscle, glands). The reflex arc demonstrates all three: sensory → interneuron(s) → motor.'},
+
+    {verb:'Compare',q:'Compare the nervous and endocrine systems as communication pathways, including speed and duration of effect.',
+     correct:'Nervous: electrical signals via neurons, very fast (ms), short-lasting, localised. Endocrine: hormones in blood, slower (sec–hours), longer-lasting, widespread effect on all cells with appropriate receptors.',
+     wrong:['Both systems use blood-borne chemical signals — nerve signals travel in blood just as hormones do, the only difference is signal molecule type','Nervous: slow (minutes); endocrine: fast (milliseconds) — hormones travel at the speed of nerve impulses through the bloodstream','Both are equally fast and produce effects of equal duration — the distinction is only in the type of molecule used'],
+     exp:'Key comparison — nervous: electrical (action potentials) along dedicated neuron pathways → precise, fast (up to 120 m/s in myelinated neurons), effects last milliseconds (neurotransmitters rapidly degraded). Endocrine: chemical (hormones) in blood → slower delivery but effects persist (minutes to days, e.g. cortisol, oestrogen). Many homeostatic responses use BOTH — the hypothalamus integrates nervous input and produces hormonal output (neuroendocrine axis).'},
+
+    {verb:'Explain',q:'Explain how the action potential propagates along a myelinated axon (saltatory conduction).',
+     correct:'AP at one node of Ranvier → depolarisation creates local current → adjacent node depolarised past threshold → AP regenerates there → "jumps" from node to node. Myelin between nodes = insulation → no ion flow between nodes → faster and more efficient.',
+     wrong:['Neurotransmitters travel along the axon surface and trigger depolarisation at each point along the way','Each segment of the axon fires simultaneously — the AP doesn\'t travel, it just appears at the terminal','APs travel bidirectionally in myelinated axons — the myelin actually causes backward propagation'],
+     exp:'Saltatory conduction: "saltare" = to jump. Myelin insulates internodal segments → ion channels only at nodes of Ranvier. When one node fires: local circuit current flows to adjacent node (already near threshold) → that node fires → AP "jumps" to next node. Benefits: dramatically faster (up to 120 m/s vs 0.5 m/s unmyelinated) AND more energy-efficient (Na⁺/K⁺ pumps only needed at nodes, not entire membrane). Multiple sclerosis = myelin destruction → slowed/blocked AP propagation.'},
+
+    {verb:'Explain',q:'Explain the complete negative feedback loop by which ADH restores blood osmolarity after dehydration.',
+     correct:'↑ osmolarity → hypothalamic osmoreceptors detect → posterior pituitary releases ADH → collecting duct aquaporins inserted → more water reabsorbed → urine concentrated → ↓ osmolarity → ADH secretion decreases.',
+     wrong:['ADH causes kidneys to excrete more sodium, which draws water into urine by osmosis — reducing blood osmolarity passively','ADH acts on the stomach to increase thirst — drinking water is the only mechanism by which osmolarity is restored','ADH stimulates aldosterone release from the adrenal cortex, which then acts directly on collecting duct cells'],
+     exp:'Complete negative feedback loop: STIMULUS = ↑ blood osmolarity (dehydration, salt intake). RECEPTOR = osmoreceptors in hypothalamus (shrink when osmolarity rises → trigger ADH release). CONTROL CENTRE = hypothalamus/posterior pituitary. EFFECTOR = collecting duct cells (aquaporin-2 channels inserted → water reabsorbed). RESPONSE = ↓ osmolarity. As osmolarity normalises → less ADH secreted → negative feedback. The thirst mechanism is a complementary (behavioural) response.'},
+
+    {verb:'Analyse',q:'Feedback diagram: ↑ blood glucose → pancreatic β-cells detect → insulin secreted → body cells take up glucose → ↓ blood glucose. Identify the stimulus, receptor, control centre, effector and response.',
+     correct:'Stimulus: ↑ blood glucose. Receptor/Control centre: pancreatic β-cells (detect and coordinate). Effector: liver and muscle cells (take up glucose, store as glycogen). Response: ↓ blood glucose — negative feedback.',
+     wrong:['Stimulus: insulin secretion. Receptor: liver cells. Control centre: adrenal gland. Effector: hypothalamus. Response: blood glucose rises','Stimulus: low blood glucose. Receptor: α-cells. Control centre: pancreas. Effector: insulin. Response: blood glucose falls','The pancreas is the effector; the liver is the control centre; the hypothalamus is the receptor; insulin is the stimulus'],
+     exp:'Analysing a feedback diagram requires mapping each biological element to the model: STIMULUS = the variable that deviated (↑ blood glucose after a meal). RECEPTOR = structure that senses the change (β-cells have GLUT2 transporters — directly sense glucose). CONTROL CENTRE = integrates and responds (β-cells simultaneously detect and release insulin). EFFECTOR = carries out the correction (liver converts glucose → glycogen; muscle takes up glucose). RESPONSE = opposes stimulus (↓ blood glucose). When normal range restored → insulin secretion decreases.'},
+
+    {verb:'Interpret',q:'Stomata data: Mesophyte — 150/mm² lower surface, 40/mm² upper surface. Xerophyte — 12/mm² lower surface only, in sunken crypts. Interpret what these differences reveal about each plant\'s habitat.',
+     correct:'Mesophyte: moderate water — stomata on both surfaces allows efficient gas exchange in temperate conditions. Xerophyte: arid — few stomata, lower surface only, sunken crypts trap humid air to reduce concentration gradient and slow water loss.',
+     wrong:['The xerophyte has more stomata because hot dry environments require faster gas exchange to cool the leaf by increased transpiration','Stomata number is genetically fixed and does not correlate with environment — distribution differences are developmental noise','The mesophyte has fewer stomata than the xerophyte, confirming xerophytes are better adapted to all environments'],
+     exp:'Interpreting stomata distribution data — linking structure to function: MORE stomata = more gas exchange AND more water loss potential. Upper surface placement = exposed to direct sunlight → increased evaporation → disadvantageous in dry conditions. Xerophyte adaptations reduce water loss: fewer stomata (less total water vapour exit), lower surface only (less direct heating), sunken crypts (create humid microenvironment inside → reduce leaf-to-atmosphere water vapour gradient → slow diffusion by Fick\'s Law).'},
+
+    {verb:'Evaluate',q:'Evaluate the effectiveness of negative feedback compared to positive feedback as a homeostatic mechanism.',
+     correct:'Negative feedback is the primary homeostatic mechanism — it corrects deviations and restores set points. Positive feedback amplifies deviations — it is NOT homeostatic but serves specific physiological events (childbirth, blood clotting) that need to run to completion.',
+     wrong:['Positive feedback is the primary homeostatic mechanism because it produces rapid, self-amplifying responses that quickly restore equilibrium','Both are equally effective homeostatic mechanisms — the choice depends only on which molecule is involved','Negative feedback is less effective because it is inherently slower than positive feedback'],
+     exp:'Evaluating the two mechanisms: Negative feedback (thermoregulation, blood glucose, osmoregulation) — correction is proportional to error, inherently stabilising, can maintain a set point indefinitely. Positive feedback (oxytocin → contractions → more oxytocin → stronger contractions; thrombin → more thrombin in clotting cascade) — amplifies a response until a discrete event is complete (birth, clot sealed), then terminated by external removal of the stimulus. Positive feedback is deliberately destabilising — designed for completion, not maintenance. Only negative feedback = homeostasis.'},
+  ],
+
+  u2t2:[
+    {verb:'Identify',q:'List the three lines of defence in the vertebrate immune system in the correct order.',
+     correct:'1st: physical barriers (skin, mucous membranes). 2nd: innate immune response (inflammation, phagocytes, NK cells, complement). 3rd: adaptive immune response (antigen-specific B and T lymphocytes).',
+     wrong:['1st: adaptive immunity. 2nd: inflammatory response. 3rd: skin and mucous membranes','1st: B lymphocytes. 2nd: T lymphocytes. 3rd: phagocytes and NK cells','1st: antibody production. 2nd: fever and complement. 3rd: skin barrier'],
+     exp:'The three lines are ordered from non-specific/first-encountered to antigen-specific/last-resort: 1st (physical/chemical barriers — skin, cilia, mucus, stomach acid) prevents entry. 2nd (innate, present from birth) responds to any breach: inflammation, phagocytosis, NK cells, complement. 3rd (adaptive, develops over lifetime) is antigen-specific: B cells produce antibodies (humoral), T cells kill infected cells (cell-mediated). Memory cells provide long-term protection.'},
+
+    {verb:'Identify',q:'What makes prions unique among all known infectious agents?',
+     correct:'They are infectious proteins with NO nucleic acid (no DNA or RNA) — they cause disease by inducing misfolding of normal host proteins',
+     wrong:['They contain both DNA and RNA, unlike viruses which carry only one type','They are the largest pathogens — visible to the naked eye at several millimetres in size','They replicate using the host cell\'s mitochondria rather than the nucleus'],
+     exp:'All other pathogens replicate using nucleic acid. Prions are the only exception. Normal prion protein (PrPᶜ) can be induced to misfold into the pathogenic conformation (PrPˢᶜ). PrPˢᶜ templates further misfolding in a chain reaction → progressive neurodegeneration (plaques, vacuoles in brain). Extremely resistant to inactivation (heat, radiation, chemicals). Examples: BSE ("mad cow"), variant CJD, scrapie. Discovered by Stanley Prusiner (Nobel Prize 1997).'},
+
+    {verb:'Describe',q:'Describe the inflammatory response including the roles of prostaglandins, vasodilation, neutrophils and macrophages.',
+     correct:'Tissue damage → prostaglandins/histamine → vasodilation (redness, heat, swelling). Neutrophils arrive first (phagocytose bacteria). Macrophages follow (phagocytose + present antigens to T cells, bridging innate and adaptive immunity).',
+     wrong:['Inflammatory response involves only B lymphocytes producing antibodies specifically against the pathogen at the site of infection','Prostaglandins cause vasoconstriction to trap pathogens while macrophages secrete antibodies to neutralise them','The inflammatory response is identical to the adaptive immune response — there is no functional distinction between them'],
+     exp:'2nd line, non-specific: damaged cells release prostaglandins and histamine. VASODILATION: arterioles dilate → increased blood flow → redness, heat. INCREASED PERMEABILITY: plasma proteins and phagocytes exit capillaries → oedema, pain. NEUTROPHILS: first responders (recruited within minutes), engulf and digest bacteria via phagocytosis (short-lived). MACROPHAGES: arrive later, phagocytose debris, present antigens on MHC II → activate helper T cells → BRIDGE to adaptive immunity. NK cells: patrol for virus-infected cells, kill via perforin/granzyme.'},
+
+    {verb:'Describe',q:'Describe five modes of disease transmission with one example each.',
+     correct:'Direct contact (e.g. herpes), body fluids (e.g. HIV), contaminated food (e.g. Salmonella), contaminated water (e.g. cholera), disease vectors (e.g. malaria via Anopheles mosquito).',
+     wrong:['All diseases are transmitted only through respiratory droplets — this is the universal route for all pathogens','Contaminated food causes only bacterial infections; vectors cause only viral infections — there is no overlap between modes and pathogen types','Direct contact only applies to parasites; viruses can only be transmitted via air; bacteria can only be transmitted via water'],
+     exp:'Transmission mode knowledge informs public health control strategies: Direct contact (skin-to-skin, sexual — herpes, STIs, ringworm). Body fluids (blood, semen, breast milk — HIV, hepatitis B/C). Contaminated food (faecal-oral — Salmonella, E. coli O157, Listeria). Contaminated water (faecal-oral — cholera Vibrio, typhoid, Giardia). Vector-borne (biological vector — Anopheles mosquito → Plasmodium malaria; Aedes mosquito → dengue, Zika). Understanding mode guides control: hygiene for food/water, condom use for body fluids, mosquito nets for vectors.'},
+
+    {verb:'Distinguish',q:'Distinguish between the humoral and cell-mediated adaptive immune responses.',
+     correct:'Humoral: B lymphocytes → plasma cells → antigen-specific antibodies → neutralise extracellular pathogens. Cell-mediated: cytotoxic T cells directly kill infected/cancerous cells; helper T cells coordinate both responses.',
+     wrong:['Humoral: T cells kill infected cells. Cell-mediated: B cells produce antibodies. The terms describe the same response in different tissues','Both responses are identical — the distinction is only whether the pathogen is bacterial (humoral) or viral (cell-mediated)','Humoral provides permanent lifelong protection; cell-mediated lasts only days and forms no memory'],
+     exp:'Humoral (antibody-mediated): B cell + helper T cell + antigen → clonal expansion → plasma cells secrete antibodies → antibodies neutralise pathogens in blood/lymph, opsonise for phagocytosis, activate complement system. Cell-mediated: cytotoxic T cells (CD8⁺) recognise antigen on MHC class I (all nucleated cells) → kill infected cells via perforin/granzyme. Helper T cells (CD4⁺) orchestrate BOTH arms (activate B cells AND cytotoxic T cells) — essential coordinator. Memory B and T cells: rapid response on re-exposure.'},
+
+    {verb:'Compare',q:'Compare the four types of immunity: natural active, artificial active, natural passive, artificial passive.',
+     correct:'Natural active: infection → own immune response → memory. Artificial active: vaccination → own response → memory. Natural passive: maternal antibodies (placenta/milk) → no memory, temporary. Artificial passive: injected antibodies → immediate but temporary, no memory.',
+     wrong:['Active immunity is always artificial (requires injection); passive is always natural (from mother) — this is the defining distinction','All four types produce long-lasting memory cells — the only difference is how quickly protection develops','Natural immunity = innate immunity; artificial immunity = adaptive immunity — passive/active is not a relevant distinction'],
+     exp:'2×2 matrix: ACTIVE (your immune system is stimulated → memory cells form) vs PASSIVE (receive pre-made antibodies → no memory, temporary). NATURAL vs ARTIFICIAL (deliberate medical intervention). Natural active = recovering from infection → lifelong immunity (e.g. natural measles). Artificial active = vaccination → immunity with memory (e.g. MMR). Natural passive = maternal IgG across placenta → protects newborn ~6 months. Artificial passive = antivenom, monoclonal antibodies → immediate but short-lived (antibodies degrade, no memory cells formed).'},
+
+    {verb:'Explain',q:'Explain why mass vaccination programs are more effective when informed by disease outbreak models.',
+     correct:'Models calculate R₀ and herd immunity threshold (1 − 1/R₀), identify high-risk transmission groups, simulate outcomes of different strategies and timing — targeting resources where they maximise impact and prevent outbreaks before they occur.',
+     wrong:['Vaccination programs work independently of models — all that is needed is to vaccinate 100% of the population in one campaign','Models are used to design the vaccine molecule itself — they predict which protein antigen will elicit the best antibody response','Outbreak models are only useful after an epidemic ends — they are retrospective analysis tools, not predictive planning tools'],
+     exp:'Disease outbreak models (SIR, SEIR) calculate: R₀ (basic reproduction number) → determines herd immunity threshold (1 − 1/R₀; measles R₀≈15 → need ~93% coverage). Models identify: which age/geographic groups drive transmission (targeted vaccination), timing (seasonal peaks), impact of reduced mobility. This optimises rollout — achieving population protection efficiently. COVID-19 demonstrated the importance: early models predicted which interventions would flatten the curve and how many doses were needed to prevent healthcare system collapse.'},
+
+    {verb:'Explain',q:'Explain how personal hygiene, contact tracing and quarantine each contribute to controlling infectious disease spread.',
+     correct:'Hygiene breaks transmission chains (hand washing removes pathogens before transfer). Contact tracing identifies exposed individuals before symptoms — enabling early isolation. Quarantine removes potentially infectious people from the susceptible population — reduces Rₑ below 1.',
+     wrong:['Contact tracing and quarantine are only useful after an outbreak ends — they have no preventive value during active transmission','Personal hygiene is effective only for food-borne diseases; contact tracing only for respiratory disease; quarantine only for vector-borne disease','Quarantine increases spread by concentrating exposed individuals in one location — it should not be used'],
+     exp:'Each measure targets a different link in the transmission chain: Personal hygiene (hand washing with soap, mask use) → reduces per-contact transmission probability. Contact tracing → uses index case data to identify HIGH-PROBABILITY exposed individuals before they develop symptoms → test + isolate before onward transmission → breaks chains early. Quarantine/isolation → removes potentially infectious individuals from the susceptible pool → directly reduces effective R (Rₑ). Used in combination, these measures can reduce Rₑ below 1 (each case generates <1 new case → outbreak declines).'},
+
+    {verb:'Analyse',q:'Zone of inhibition (ZOI) results: Agent A = 28 mm; Agent B = 10 mm; Agent C = 0 mm. Analyse what each result indicates.',
+     correct:'Agent A: highly effective — large clear zone means bacteria cannot survive at low concentrations. Agent B: moderate effectiveness. Agent C: no inhibition — bacteria are resistant, or the agent has no antimicrobial activity against this specific organism.',
+     wrong:['A larger ZOI indicates the agent diffuses poorly — Agent A barely moves from the disk; Agent C spreads throughout the plate','Agent C is most effective because its activity is distributed uniformly across the entire plate rather than concentrated near the disk','All three are equally effective — zone size depends only on the molecular weight of the agent, not its potency'],
+     exp:'Kirby-Bauer disk diffusion: agent diffuses outward from disk — bacteria cannot grow where concentration exceeds minimum inhibitory concentration (MIC). Larger ZOI = effective at lower concentrations (sensitive organism). Zero ZOI = resistance mechanisms present (efflux pumps, enzyme degradation, altered target, e.g. MRSA vs oxacillin). Results used with clinical breakpoints to classify: susceptible (S), intermediate (I), or resistant (R). Guides antibiotic/antimicrobial prescribing. Tea tree and eucalyptus extracts (traditional First Nations bush medicines) can be compared alongside synthetic antibiotics in this assay.'},
+
+    {verb:'Interpret',q:'Antibody level graph: after 1st exposure — slow rise over 14 days to low peak, then decline. After 2nd exposure (same antigen, 60 days later) — rapid rise in 3–5 days to 100× higher peak, sustained for weeks. Interpret these results.',
+     correct:'Primary response: slow — naïve B cells must be selected, proliferate and differentiate into plasma cells (~2 weeks). Secondary response: rapid and massive — memory B cells formed during primary response immediately reactivate, producing high-affinity antibodies. Demonstrates immunological memory.',
+     wrong:['The larger second response occurred because more antigen was injected the second time — dose determines the response size','1st response = passive immunity (received antibodies from another source). 2nd response = active immunity (own immune response)','Both responses are identical — the graph scale difference is an artefact, not a real biological phenomenon'],
+     exp:'Interpreting primary vs secondary response: PRIMARY: 7–14 day lag (clonal selection, naïve B cell activation, class switching, plasma cell differentiation) → moderate mainly IgM → gradual decline as short-lived plasma cells die. SECONDARY: 2–3 day lag (long-lived memory B cells already exist, rapidly reactivated) → massive IgG production (100×+) → higher affinity antibodies (somatic hypermutation occurred during primary response) → sustained titre. This graph is the biological basis for: (1) booster vaccinations, (2) why 2nd dose of COVID vaccine produced a stronger response, (3) how vaccines produce lasting protection.'},
+
+    {verb:'Evaluate',q:'Evaluate Australia\'s geographic isolation as a factor in managing infectious disease — considering both advantages and limitations.',
+     correct:'Advantage: island borders allow strict biosecurity — surveillance and screening at ports/airports has excluded many agricultural pathogens. Limitation: global air travel means pathogens can arrive before symptoms appear; respiratory pandemic viruses cannot be fully stopped.',
+     wrong:['Geographic isolation provides complete protection — Australia has never experienced any major infectious disease outbreaks due to its island status','Geographic isolation is entirely disadvantageous — Australia cannot develop natural herd immunity as other connected countries do','Australia\'s borders are no longer relevant because all diseases now spread via digital communication and online contact'],
+     exp:'Balanced evaluation: ADVANTAGES — island geography enables border biosecurity (DAFF inspections, detector dogs, mandatory declarations). Successfully excluded: foot-and-mouth disease, African swine fever, many agricultural pests. Quarantine has protected Australia\'s unique biodiversity. LIMITATIONS — COVID-19 demonstrated: air travel timescale (hours between continents) is shorter than many pathogens\' incubation periods. Asymptomatic transmission means infected travellers clear screening. Increasing global trade → increasing pressure on biosecurity. QCAA science as human endeavour: Australia\'s approach is evidence-based, using surveillance, risk analysis and international protocols — and must continuously adapt to global travel patterns.'},
+
+    {verb:'Justify',q:'A public health team recommends contact tracing over mass testing to control a new disease with a 7-day incubation period. Justify this recommendation.',
+     correct:'Contact tracing is justified because a long incubation means exposed individuals are infectious before symptoms appear. Targeted tracing finds high-risk people quickly and efficiently. Mass testing wastes resources on unexposed individuals who are almost certainly negative.',
+     wrong:['Mass testing is always preferable — it covers more people regardless of exposure risk; contact tracing is only justified for diseases with short incubation periods','The recommendation cannot be justified — contact tracing only works for vector-borne diseases, not person-to-person transmission','Contact tracing should be rejected because it invades patient privacy — public health measures must never involve tracking individuals'],
+     exp:'Justification requires reasons supported by evidence: 7-day incubation → individuals transmit before knowing they are infected → random mass testing of general population yields low positivity (most people not exposed → wasted tests). Contact tracing uses index case → identifies HIGH-PROBABILITY exposed individuals → test and quarantine BEFORE further transmission. This efficiently reduces Rₑ below 1 with limited resources. Supporting evidence: contact tracing was central to smallpox eradication, Ebola outbreak control, and early COVID-19 suppression in South Korea and New Zealand. Caveat: only feasible at low incidence — high case numbers overwhelm tracing capacity → mass testing then becomes necessary.'},
+  ]
+};
+
+function _shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function buildQuiz(containerId, topicKey){
+  const cont=document.getElementById(containerId);
+  if(!cont) return;
+  const bank=QB[topicKey];
+  const selected=_shuffle(bank).slice(0,Math.min(5,bank.length));
+
+  const legendHtml=Object.entries(VERB_STYLE).map(([v,s])=>
+    `<span style="display:inline-flex;align-items:center;gap:3px;background:${s.bg};color:${s.tc};padding:2px 8px;border-radius:4px;font-size:0.67rem;font-weight:700;white-space:nowrap;">${v}</span>`
+  ).join(' ');
+
+  cont.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;flex-wrap:wrap;gap:0.5rem;">
+      <span style="font-size:0.78rem;color:var(--muted);">${selected.length} of ${bank.length} questions — new set each shuffle</span>
+      <button class="pill" onclick="refreshQuiz('${containerId}','${topicKey}')" style="font-size:0.78rem;gap:4px;">🔀 Shuffle</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:0.6rem;">${legendHtml}</div>
+    <p style="font-size:0.71rem;color:var(--muted);margin-bottom:1rem;">Cognitive verb badges show the QCAA thinking skill each question targets.</p>
+  `+selected.map((q,qi)=>{
+    const opts=_shuffle([q.correct,...q.wrong.slice(0,3)]);
+    const ci=opts.indexOf(q.correct);
+    const vs=VERB_STYLE[q.verb]||{bg:'#f3f4f6',tc:'#374151'};
+    return `<div class="quiz-q" id="qq-${containerId}-${qi}">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+        <span style="background:${vs.bg};color:${vs.tc};padding:2px 8px;border-radius:4px;font-size:0.68rem;font-weight:700;">${q.verb}</span>
+        <span style="font-size:0.71rem;color:var(--muted);">Q${qi+1} of ${selected.length}</span>
+      </div>
+      <p>${q.q}</p>
+      <div class="quiz-opts">${opts.map((o,oi)=>`<button class="quiz-opt" onclick="answerQ('${containerId}',${qi},${oi},${ci})">${o}</button>`).join('')}</div>
+      <div class="quiz-fb" id="qfb-${containerId}-${qi}" style="display:none;font-size:0.79rem;margin-top:6px;color:var(--muted);line-height:1.5;">${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+
+function refreshQuiz(cid,topicKey){
+  const c=document.getElementById(cid);
+  if(c) c.innerHTML='';
+  buildQuiz(cid,topicKey);
+}
+
+function answerQ(cid,qi,oi,ci){
+  const opts=document.querySelectorAll(`#qq-${cid}-${qi} .quiz-opt`);
+  opts.forEach(o=>{o.classList.add('disabled');o.style.pointerEvents='none';});
+  opts[oi].classList.add(oi===ci?'correct':'wrong');
+  if(oi!==ci) opts[ci].classList.add('correct');
+  const fb=document.getElementById(`qfb-${cid}-${qi}`);
+  if(fb) fb.style.display='block';
+}
+
+const origShowTab=showTab;
+const _cMap={t1:'quizT1',t2:'quizT2',t3:'quizT3',u2t1:'quizU2T1',u2t2:'quizU2T2'};
+const _kMap={quizT1:'t1',quizT2:'t2',quizT3:'t3',quizU2T1:'u2t1',quizU2T2:'u2t2'};
+window.showTab=function(tid,tab){
+  origShowTab(tid,tab);
+  if(tab==='quiz'){
+    const cid=_cMap[tid];
+    const cont=document.getElementById(cid);
+    if(cid && cont && !cont.innerHTML.trim()) buildQuiz(cid,_kMap[cid]);
+  }
+};
+
+
+// Auto-open T1
+toggleTopic('t1');
+
+// Responsive canvas resize
+window.addEventListener('resize',()=>{
+  drawSAVCubes();
+  updateEnzymeGraph();
+  updateSIR();
+  updateZOI();
+  drawImmuneGraph();
+  updateTranspiration();
+  updatePSGraph();
+  drawThermoCanvas();
+  updateOsmo();
+});
+</script>
+</body>
+</html>
